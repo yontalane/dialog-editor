@@ -8,7 +8,8 @@ It works for any game that uses Dialog, and doesn't need Unity open.
 
 **Status:** in development. There's nothing to download yet.
 
-Planned for macOS and Windows.
+Planned for macOS and Windows. See the [roadmap](docs/roadmap.md) for
+what each milestone brings.
 
 ## License
 
