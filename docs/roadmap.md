@@ -29,6 +29,7 @@ You can:
 - Open a Unity project from a start screen with your recent projects.
 - Keep scripts open in tabs.
 - Autocomplete speakers, nodes, variables, functions and keywords.
+- Get the functions, variables and keywords a Unity package gives your game, with their descriptions, from the package's own `dialog_data.json`.
 - Pick a character, then a mood, and get the right portrait name.
 - Autocomplete portraits and sounds with previews and play buttons, Aseprite art and sprite slices included.
 - Hover over a portrait, sound, node, variable or function to see it.
@@ -40,7 +41,7 @@ You can:
 - Press Cmd+Enter for a new line with the same speaker.
 - Count on a backup before every save, and a warning when a file changed on disk.
 
-Work: 3 S, 3 M, 9 L. About 9 to 14 sessions.
+Work: 3 S, 4 M, 9 L. About 9 to 15 sessions.
 
 ## Milestone 3: Panels
 
@@ -118,8 +119,8 @@ Work: 2 S, 4 M, 5 L. About 5 to 10 sessions.
 
 ## In all
 
-- Work: 13 S, 15 M, 43 L.
-- About 43 to 65 sessions, 29 to 42 of them up to Release 1.
+- Work: 13 S, 16 M, 43 L.
+- About 43 to 66 sessions, 29 to 43 of them up to Release 1.
 - Milestone 6 and Milestones 7 and 8 can come in either order, chosen from feedback on Release 1.
 
 ## Not in the plan
