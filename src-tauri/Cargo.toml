@@ -1,0 +1,27 @@
+[package]
+name = "dialog-writer"
+version = "0.0.1"
+description = "A desktop app for writing Yontalane Dialog scripts"
+license = "MIT"
+repository = "https://github.com/yontalane/dialog-editor"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
+[lib]
+name = "dialog_writer_lib"

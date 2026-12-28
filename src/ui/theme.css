@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #1d2227);
+  --sidebar: light-dark(#f4f2ee, #171b1f);
+  --border: light-dark(#dedad2, #30373e);
+  --text: light-dark(#22282d, #dfe3e6);
+  --faint: light-dark(#6b7176, #8d969e);
+  --accent: light-dark(#b34d17, #f0935f);
+  --on-accent: light-dark(#ffffff, #1d2227);
+  --active-line: light-dark(#7a8a9a1a, #9ab0c414);
+  --selection: light-dark(#cfe0ec, #35495a);
+  --match: light-dark(#f6d9a899, #7a5a2a80);
+  --ui-font: system-ui, sans-serif;
+  --editor-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --editor-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font: 13px/1.5 var(--ui-font);
+  color: var(--text);
+  background: var(--background);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cm-content {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

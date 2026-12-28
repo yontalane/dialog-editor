@@ -2,7 +2,7 @@
 
 ## How it works
 
-- Dialog Editor is a desktop app for macOS and Windows.
+- Dialog Writer is a desktop app for macOS and Windows.
 - It reads your Unity project from disk. Unity doesn't need to be open.
 - Your script files stay the source of truth: the tool only edits text, so comments and spacing survive.
 - The tool's own notes go in `//@` comment lines, which Dialog ignores, and in one optional project file, `dialog_data.json`.
@@ -63,7 +63,7 @@ Work: 2 S, 1 M, 6 L. About 6 to 8 sessions.
 
 You can:
 
-- Add your project's own rules in a `DialogEditor/` folder: checks, asset previews, a character source, the order of scripts, and forms that write text for you.
+- Add your project's own rules in a `DialogWriter/` folder: checks, asset previews, a character source, the order of scripts, and forms that write text for you.
 - Write add-ons with autocomplete, from a typed API.
 - Choose whether a project's add-ons run, the first time you open it.
 - Keep working if an add-on breaks: it's switched off, with a notice.
@@ -137,4 +137,4 @@ Work: 2 S, 4 M, 5 L. About 5 to 10 sessions.
 - Localization.
 - Exports: a voice recording sheet, a screenplay, the graph as an image.
 - Optional auto-formatting.
-- "Open in Dialog Editor" on a script in Unity.
+- "Open in Dialog Writer" on a script in Unity.

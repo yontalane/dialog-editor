@@ -1,0 +1,8 @@
+/ The ferry only runs once the player has bought a roll.
+# Start
+IF: BoughtRoll = true => Aboard
+Captain []: Come back when you've had breakfast.
+EXIT
+
+# Aboard
+Captain [Captain Smile]: Mind the step.

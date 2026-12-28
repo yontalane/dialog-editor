@@ -1,0 +1,12 @@
+# Start
+Baker [Baker Happy]: Good morning! The rolls are still warm.
+	- I'll take one. => Buy
+	- Just looking. => Browse
+
+# Buy
+SET: BoughtRoll = true
+Baker [Baker Happy]: That's the last of the poppy seed.
+EXIT
+
+# Browse
+Baker []: Take your time.
