@@ -20,7 +20,7 @@ You can:
 - Browse a script's nodes in an outline, nested by level.
 - Download a test build for Mac or Windows.
 
-Work: 1 S, 2 M, 7 L. About 7 to 10 sessions.
+Work: 1 S, 4 M, 6 L. About 6 to 11 sessions.
 
 ## Milestone 2: The editor knows your project
 
@@ -119,8 +119,8 @@ Work: 2 S, 4 M, 5 L. About 5 to 10 sessions.
 
 ## In all
 
-- Work: 13 S, 16 M, 43 L.
-- About 43 to 66 sessions, 29 to 43 of them up to Release 1.
+- Work: 13 S, 18 M, 42 L.
+- About 42 to 67 sessions, 28 to 44 of them up to Release 1.
 - Milestone 6 and Milestones 7 and 8 can come in either order, chosen from feedback on Release 1.
 
 ## Not in the plan
