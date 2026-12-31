@@ -6,6 +6,12 @@ Dialog Writer has its own parser, which has to read scripts exactly as Dialog's 
 - `expected/`: one `.json` per script, written by the generator. Don't edit these by hand.
 - `generator/`: a small Unity project that runs Dialog's parser over the scripts.
 
+## The scripts
+
+- `whole-script` uses the format the way a writer would.
+- The rest each cover one kind of line, or one thing about files: line endings, byte order marks, empty files. Each holds the ordinary forms, the odd ones Dialog accepts, and the ones it drops. Comments in a script say what its odd lines show.
+- `line-endings-*`, `byte-order-mark`, `invalid-utf-8`, `invisible-characters` and `unusual-letters` depend on exact bytes that a text editor may change on saving. After editing one, check that its diff holds only what you meant to change.
+
 ## Adding or changing a script
 
 Edit `scripts/`, then run:

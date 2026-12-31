@@ -1,0 +1,1177 @@
+{
+    "data": {
+        "start": "",
+        "nodes": [
+            {
+                "name": "Set",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "rolls",
+                            "value": "2"
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "rolls",
+                            "value": "2"
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "favorite roll",
+                            "value": "poppy seed"
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "rolls",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": "2"
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "greeting",
+                            "value": "Hello: how are you?"
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "greeting",
+                            "value": "\"Hello\", <<player>>"
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            },
+            {
+                "name": "If",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "rolls=2",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "Shop",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": true,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "rolls=2",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "Shop",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": true,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "favorite roll=poppy seed",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "##Shop",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": true,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "rolls=",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "Shop",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": true,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "=2",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "Shop",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": true,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "rolls=2",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": true,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "greeting=Hello: how are you?",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "Shop",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": true,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            },
+            {
+                "name": "Not variables",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "Set",
+                        "text": "A space before the colon makes it a speaker.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "If",
+                        "text": "Here too.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "Settler",
+                        "text": "A speaker.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "Iffy",
+                        "text": "Another.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "Set",
+                        "text": "And another.",
+                        "portrait": "Set Happy",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            }
+        ],
+        "windowType": "",
+        "data": ""
+    },
+    "randomSelections": [],
+    "warnings": [
+        {
+            "line": 11,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 12,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 13,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 14,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 15,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 26,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 27,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 28,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 29,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 30,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 31,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 32,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 33,
+            "reason": "it isn't a recognized line: a spoken line needs a colon after the speaker"
+        },
+        {
+            "line": 41,
+            "reason": "it isn't a recognized line: a spoken line needs a colon after the speaker"
+        }
+    ]
+}

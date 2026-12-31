@@ -10,3 +10,9 @@
 # Poppy
 # Rye
 # Plain
+
+# More random queries
+?: Fixed after random. [select = ?, select = 1] && Poppy => Poppy && Rye => Rye
+?: Random after fixed. [select = 1, select = ?] && Poppy => Poppy && Rye => Rye
+?: Two question marks. [select = ??] && Poppy => Poppy && Rye => Rye
+?: Dropped, so not listed. [select = ?] && Poppy => Poppy && Rye

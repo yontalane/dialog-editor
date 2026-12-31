@@ -1,0 +1,11 @@
+# Shop
+Baker: Windows, then Unix.
+Baker: Two returns.
+-- They all go before a join.
+Baker: A returninside a line stays.
+Baker: So does this one: it's before a space. 
+Baker: Returns around text are trimmed. 
+Not a line
+
+Baker: A return first.
+Baker: No line ending at the end.

@@ -1,0 +1,40 @@
+# Queries
+?: Which roll? && Poppy => Poppy && Rye => Rye
+?:Which roll?&&Poppy=>Poppy&&Rye=>Rye
+   ?:   Which roll?   &&   Poppy   =>   ##Poppy   &&   Rye   =>   Rye   
+?: One response && Poppy => Poppy
+? Without the colon && Poppy => Poppy
+?? Two question marks && Poppy => Poppy
+?? Baker: Even with a colon && Poppy => Poppy
+?: && No prompt => Poppy
+?: Empty parts && => Poppy && Rye => && =>
+?: Colons: fine && Poppy: seeds => Poppy: seeds
+?: A single & or | is text && Salt & rye => Rye
+
+# Descriptions
+?: Which roll? || Baked today. && Poppy => Poppy
+?: Which roll?||Baked today.&&Poppy=>Poppy
+?: Which roll? || && Poppy => Poppy
+?: || Only a description. && Poppy => Poppy
+?: Which roll? || Baked today. || This part is lost. && Poppy => Poppy
+?: Which roll? && Poppy || seeds => Poppy
+
+// Dropped: every response needs one arrow.
+?:
+?: Which roll?
+?: Which roll? => Poppy
+?: Which roll? &&
+?: Which roll? && Poppy
+?: Which roll? && Poppy => Poppy && Rye
+?: Which roll? && Poppy => Poppy => Rye
+?: Which roll? && Poppy => Poppy &&
+?: Which roll? &&& Poppy => Poppy &&&& Rye => Rye
+
+# Not queries
+???: Who's there?
+?Baker: A speaker.
+? : Another.
+? Which roll => Poppy
+
+# Poppy
+# Rye

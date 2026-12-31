@@ -1,0 +1,133 @@
+{
+    "data": {
+        "start": "## Third",
+        "nodes": [
+            {
+                "name": "First",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "Guide",
+                        "text": "Not the start.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            },
+            {
+                "name": "Second",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "Guide",
+                        "text": "Not the start either.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            },
+            {
+                "name": "Third",
+                "level": 2,
+                "lines": [
+                    {
+                        "speaker": "Guide",
+                        "text": "The start.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            }
+        ],
+        "windowType": "",
+        "data": ""
+    },
+    "randomSelections": [],
+    "warnings": [
+        {
+            "line": 6,
+            "reason": "a start line (==>) must come before the first node"
+        }
+    ]
+}

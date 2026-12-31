@@ -1,0 +1,830 @@
+{
+    "data": {
+        "start": "",
+        "nodes": [
+            {
+                "name": "Queries",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Which roll?",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                },
+                                {
+                                    "text": "Rye",
+                                    "link": "Rye"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Which roll?",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                },
+                                {
+                                    "text": "Rye",
+                                    "link": "Rye"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Which roll?",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "##Poppy"
+                                },
+                                {
+                                    "text": "Rye",
+                                    "link": "Rye"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "One response",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Without the colon",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "? Two question marks",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "? Baker: Even with a colon",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "No prompt",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Empty parts",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "",
+                                    "link": "Poppy"
+                                },
+                                {
+                                    "text": "Rye",
+                                    "link": ""
+                                },
+                                {
+                                    "text": "",
+                                    "link": ""
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Colons: fine",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy: seeds",
+                                    "link": "Poppy: seeds"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "A single & or | is text",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Salt & rye",
+                                    "link": "Rye"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            },
+            {
+                "name": "Descriptions",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Which roll?",
+                            "description": "Baked today.",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Which roll?",
+                            "description": "Baked today.",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Which roll?",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "Only a description.",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Which roll?",
+                            "description": "Baked today.",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Which roll?",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy || seeds",
+                                    "link": "Poppy"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            },
+            {
+                "name": "Not queries",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "???",
+                        "text": "Who's there?",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "?Baker",
+                        "text": "A speaker.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "?",
+                        "text": "Another.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            },
+            {
+                "name": "Poppy",
+                "level": 1,
+                "lines": [],
+                "data": ""
+            },
+            {
+                "name": "Rye",
+                "level": 1,
+                "lines": [],
+                "data": ""
+            }
+        ],
+        "windowType": "",
+        "data": ""
+    },
+    "randomSelections": [],
+    "warnings": [
+        {
+            "line": 23,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 24,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 25,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 26,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 27,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 28,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 29,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 30,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 31,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 37,
+            "reason": "it isn't a recognized line: a spoken line needs a colon after the speaker"
+        }
+    ]
+}

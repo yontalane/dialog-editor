@@ -1,0 +1,34 @@
+// Letters whose upper or lower case JavaScript and C# may disagree on, and characters that break up a keyword.
+# Case
+ıf: rolls = 2 => Shop
+lıne: Greeting
+exıt
+LİNE: Greeting
+ſet: rolls = 2
+ſet count 5
+iﬀ: IsOpen = true => Shop
+Baker [Typıng = Tick]: Dotless i.
+Baker [TYPİNG = Tick]: Dotted I.
+Baker [ſound = Bell]: Long s.
+?: Dotted I. [SELECTİON = 1] && Rolls => Shop && Bread => Shop
+?: Long s. [ſelect = 1] && Rolls => Shop && Bread => Shop
+Straße: Sharp s.
+# After a count
+SET COUNTé: A letter.
+SET COUNT一: A letter too.
+SET COUNT_5
+SET COUNT́: A combining accent.
+SET COUNT𝐀: A letter outside the basic plane.
+# A zero-width space inside
+D​O: Bake
+DO​: Bake
+DO:​ Bake
+Baker: One
+=​> Shop
+Baker: Two
+- Yes =​> Shop
+-​- joined?
+Baker [​Baker Happy]: Portrait.
+E​XIT
+IF: rolls = 2 =​> Shop
+CO​UNT > 2 => Shop

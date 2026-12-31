@@ -1,0 +1,160 @@
+{
+    "data": {
+        "start": "",
+        "nodes": [
+            {
+                "name": "Shop",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "Baker",
+                        "text": "Hello. // Not a comment: it's part of the text.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "Baker // Smith",
+                        "text": "Not a comment either.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "Baker",
+                        "text": "Rolls or bread?",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [
+                            {
+                                "text": "Rolls",
+                                "link": "Shop"
+                            },
+                            {
+                                "text": "Bread",
+                                "link": "Shop"
+                            }
+                        ],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "Baker",
+                        "text": "1/2 off.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            }
+        ],
+        "windowType": "",
+        "data": ""
+    },
+    "randomSelections": [],
+    "warnings": [
+        {
+            "line": 5,
+            "reason": "it comes before the first node (#)"
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+# Portrait
+Baker [Baker Happy]: One value is the portrait.
+Baker[Baker Happy]: No space needed.
+Baker [  Baker Happy  ]: Spaces dropped.
+Baker []: The portrait is named like the speaker.
+Baker [   ]: So is this one.
+[Baker Happy]: A portrait and no speaker.
+[]: Neither.
+
+# Keys
+Baker [Portrait = Baker Happy]: Portrait.
+Baker [Sound = Bell]: Sound.
+Baker [Voice = Baker 01]: Voice.
+Baker [Typing = Tick]: Typing.
+Baker [Typing Loop = Ticks]: Typing loop.
+Baker [TypingLoop = Ticks]: The same, as one word.
+Baker [Portrait = Baker Happy, Voice = Baker 01, Sound = Bell, Typing = Tick, Typing Loop = Ticks]: All of them.
+Baker [ticks=no,TYPING LOOP=Ticks,typing=Tick,sound=Bell,voice=Baker 01,portrait=Baker Happy]: Any order, any case.
+
+# Odd keys
+Baker [Portrait = First, Portrait = Second]: The first one counts.
+Baker [Typing Loop = First, TypingLoop = Second]: Here too.
+Baker [TypingLoop = First, Typing Loop = Second]: And here.
+Baker [Portrait =, Portrait = Second]: Even when it's empty.
+Baker [Portrait = A = B, Sound = Bell]: Two equals signs, so the portrait is ignored.
+Baker [Mood = Happy]: An unknown key.
+Baker [Baker Happy, Sound = Bell]: A bare portrait counts only on its own.
+Baker [Baker Happy, Baker Sad]: No keys at all.
+Baker [,]: Only a comma.
+Baker [=]: Only an equals sign.
+Baker [Typing  Loop = Ticks]: Two spaces in the key.
+
+# Brackets
+Baker [One] [Two]: The last pair counts.
+Baker [One [Two]]: Nested.
+Baker [One] Smith: What follows the bracket is dropped.
+Baker [One] Smith [Two: The colon comes before the bracket closes.
+Baker [One: Two]: The first colon still splits.
+Baker ]One[: Backward.
+Baker [One: Never closed.
+Baker One]: Never opened.
+Baker: Brackets in the text [One] stay.

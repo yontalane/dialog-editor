@@ -1,0 +1,35 @@
+# Spoken
+Baker: Good morning.
+   Baker   :   Spaces around the speaker and the text are dropped.   
+	Baker	:	Tabs too.	
+Old Mr. O'Brien, the baker: A speaker can be any text.
+Baker: The first colon splits: the rest are text.
+Baker:No space.
+: No speaker.
+// No text becomes a single space.
+Baker:
+Baker [Baker Happy]:   
+:
+
+// |: is a line break.
+Baker: Rolls|:Bread |: Cakes
+Baker: |:
+Baker: Two|:|:breaks.|:
+Baker |: Not in a speaker.
+
+// Keywords, markup and symbols pass through as they are.
+Baker: Hello, <<player>>. You have <<coins>> coins.
+<<name>>: A keyword as the speaker.
+Baker: <b>Fresh</b> rolls && bread || cakes => "today" [only] #1 \n
+Baker: A line => with an arrow is still spoken.
+Baker: 焼きたてのパン 🥐, déjà vu.
+パン屋: 名前も。
+👩‍🍳 [❤️]: Emoji made of several characters.
+- ❤️=>👩‍🍳
+שרה: שלום.
+
+// Not lines: no colon.
+Baker
+Baker says hello.
+Baker： A full-width colon doesn't count.
+...

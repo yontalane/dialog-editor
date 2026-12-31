@@ -1,0 +1,10 @@
+# Exits
+EXIT
+exit
+   Exit   
+
+// Only the word on its own exits.
+Exit: This way.
+EXIT:
+EXIT now
+EXIT.

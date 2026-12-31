@@ -1,0 +1,10 @@
+// A start line names the node to start in. The last one before the first node counts.
+==> Second
+==>   ## Third   
+# First
+Guide: Not the start.
+==> First
+# Second
+Guide: Not the start either.
+## Third
+Guide: The start.

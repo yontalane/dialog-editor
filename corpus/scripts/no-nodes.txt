@@ -1,0 +1,3 @@
+Baker: Without a heading, nothing is kept.
+- Rolls => Shop
+SET: rolls = 2

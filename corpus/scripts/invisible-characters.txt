@@ -1,0 +1,232 @@
+// Which invisible characters Dialog trims. Each node has one of them around its name and in its lines.
+# Tab
+	# Tab heading	
+	Baker	:	Text.	
+SET:	rolls	=	2	
+=>	Shop	
+- Yes	=>	Shop	
+	- No => Shop
+Baker: Joined
+	--	here.
+	// Comment
+	
+# Line tab
+# Line tab heading
+Baker:Text.
+SET:rolls=2
+=>Shop
+- Yes=>Shop
+- No => Shop
+Baker: Joined
+--here.
+// Comment
+
+# Form feed
+# Form feed heading
+Baker:Text.
+SET:rolls=2
+=>Shop
+- Yes=>Shop
+- No => Shop
+Baker: Joined
+--here.
+// Comment
+
+# File separator
+# File separator heading
+Baker:Text.
+SET:rolls=2
+=>Shop
+- Yes=>Shop
+- No => Shop
+Baker: Joined
+--here.
+// Comment
+
+# Unit separator
+# Unit separator heading
+Baker:Text.
+SET:rolls=2
+=>Shop
+- Yes=>Shop
+- No => Shop
+Baker: Joined
+--here.
+// Comment
+
+# Next line
+# Next line heading
+Baker:Text.
+SET:rolls=2
+=>Shop
+- Yes=>Shop
+- No => Shop
+Baker: Joined
+--here.
+// Comment
+
+# No-break space
+ # No-break space heading 
+ Baker : Text. 
+SET: rolls = 2 
+=> Shop 
+- Yes => Shop 
+ - No => Shop
+Baker: Joined
+ -- here.
+ // Comment
+ 
+# Ogham space
+ # Ogham space heading 
+ Baker : Text. 
+SET: rolls = 2 
+=> Shop 
+- Yes => Shop 
+ - No => Shop
+Baker: Joined
+ -- here.
+ // Comment
+ 
+# Mongolian separator
+᠎# Mongolian separator heading᠎
+᠎Baker᠎:᠎Text.᠎
+SET:᠎rolls᠎=᠎2᠎
+=>᠎Shop᠎
+- Yes᠎=>᠎Shop᠎
+᠎- No => Shop
+Baker: Joined
+᠎--᠎here.
+᠎// Comment
+᠎
+# En quad
+ # En quad heading 
+ Baker : Text. 
+SET: rolls = 2 
+=> Shop 
+- Yes => Shop 
+ - No => Shop
+Baker: Joined
+ -- here.
+ // Comment
+ 
+# Hair space
+ # Hair space heading 
+ Baker : Text. 
+SET: rolls = 2 
+=> Shop 
+- Yes => Shop 
+ - No => Shop
+Baker: Joined
+ -- here.
+ // Comment
+ 
+# Zero-width space
+​# Zero-width space heading​
+​Baker​:​Text.​
+SET:​rolls​=​2​
+=>​Shop​
+- Yes​=>​Shop​
+​- No => Shop
+Baker: Joined
+​--​here.
+​// Comment
+​
+# Zero-width joiner
+‍# Zero-width joiner heading‍
+‍Baker‍:‍Text.‍
+SET:‍rolls‍=‍2‍
+=>‍Shop‍
+- Yes‍=>‍Shop‍
+‍- No => Shop
+Baker: Joined
+‍--‍here.
+‍// Comment
+‍
+# Line separator
+ # Line separator heading 
+ Baker : Text. 
+SET: rolls = 2 
+=> Shop 
+- Yes => Shop 
+ - No => Shop
+Baker: Joined
+ -- here.
+ // Comment
+ 
+# Paragraph separator
+ # Paragraph separator heading 
+ Baker : Text. 
+SET: rolls = 2 
+=> Shop 
+- Yes => Shop 
+ - No => Shop
+Baker: Joined
+ -- here.
+ // Comment
+ 
+# Narrow space
+ # Narrow space heading 
+ Baker : Text. 
+SET: rolls = 2 
+=> Shop 
+- Yes => Shop 
+ - No => Shop
+Baker: Joined
+ -- here.
+ // Comment
+ 
+# Math space
+ # Math space heading 
+ Baker : Text. 
+SET: rolls = 2 
+=> Shop 
+- Yes => Shop 
+ - No => Shop
+Baker: Joined
+ -- here.
+ // Comment
+ 
+# Word joiner
+⁠# Word joiner heading⁠
+⁠Baker⁠:⁠Text.⁠
+SET:⁠rolls⁠=⁠2⁠
+=>⁠Shop⁠
+- Yes⁠=>⁠Shop⁠
+⁠- No => Shop
+Baker: Joined
+⁠--⁠here.
+⁠// Comment
+⁠
+# Ideographic space
+　# Ideographic space heading　
+　Baker　:　Text.　
+SET:　rolls　=　2　
+=>　Shop　
+- Yes　=>　Shop　
+　- No => Shop
+Baker: Joined
+　--　here.
+　// Comment
+　
+# Byte order mark
+﻿# Byte order mark heading﻿
+﻿Baker﻿:﻿Text.﻿
+SET:﻿rolls﻿=﻿2﻿
+=>﻿Shop﻿
+- Yes﻿=>﻿Shop﻿
+﻿- No => Shop
+Baker: Joined
+﻿--﻿here.
+﻿// Comment
+﻿
+# Soft hyphen
+­# Soft hyphen heading­
+­Baker­:­Text.­
+SET:­rolls­=­2­
+=>­Shop­
+- Yes­=>­Shop­
+­- No => Shop
+Baker: Joined
+­--­here.
+­// Comment
+­

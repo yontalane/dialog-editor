@@ -1,0 +1,18 @@
+# Links
+=> Shop
+=>Shop
+   =>   Shop   
+=> ##Leave
+=> ## Leave
+=> No such node
+=> Shop => Leave
+=> Shop: a colon
+=> <<next>>
+==> Shop
+===> Shop
+= > Shop
+-> Shop
+=>
+=>   
+# Shop
+## Leave

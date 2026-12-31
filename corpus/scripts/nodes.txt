@@ -1,0 +1,43 @@
+// The #s are the node's level, and the trimmed rest is its name.
+# One
+Guide: Level one.
+##Two
+Guide: No space is needed after the #s.
+   ###   Three   
+Guide: Spaces around a heading and its name are dropped.
+####### Seven
+Guide: Levels have no limit.
+
+// Nodes with no lines: in a row, and holding only comments.
+### Volume
+## Chapter
+# Scene
+// Nothing here yet.
+
+// Names can repeat, at one level or several.
+# One
+Guide: A second level-one One.
+## One
+Guide: A level-two One.
+
+// Names keep everything after the #s.
+# Name: with => and [brackets] && more
+Guide: Still a heading.
+# # Spaced
+Guide: Level one, named with a #.
+# C#
+Guide: A # at the end stays in the name.
+# DO: Something
+Guide: Keywords don't count in a heading.
+
+// A heading with no name.
+#
+Guide: This node's name is empty.
+##
+Guide: So is this one's, at level two.
+
+// A # anywhere else is only text.
+Guide # Two: A # in a speaker.
+Guide: # Not a heading.
+
+# Empty at the end

@@ -1,0 +1,42 @@
+-- Joined to nothing, since it's the first line.
+# Joined
+-- Heading
+Baker: One,
+-- two,
+    --three,
+--    four.
+Baker: No space is added
+--between these.
+// The space before the marker goes, the space after it stays.
+Baker: A tab after the marker
+--	stays.
+Baker: This line ends in spaces   
+-- before the join.
+Baker: The marker alone adds nothing.
+--
+Baker: Three dashes
+---leave one.
+Baker: Four dashes
+----leave two, which don't join again.
+Baker: A response is joined to its line
+-- - Yes => Joined Heading
+Baker: Rolls?
+- Yes,
+-- please => Joined Heading
+- No
+-- => Joined Heading
+SET: rolls
+-- = 2
+IF: rolls = 2
+-- => Joined Heading
+Baker
+-- : The colon can come later.
+Baker: A blank line takes the join
+
+-- : so this has no speaker.
+Baker -- Smith: Dashes inside a line -- join nothing.
+Baker: The next line is dropped, and keeps its first line's number.
+Not a line
+-- at
+-- all
+Also not a line.

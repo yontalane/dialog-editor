@@ -1,0 +1,44 @@
+//@ description: A morning at the bakery, using the format the way a writer would.
+==> Open
+
+### Day One
+## Morning
+
+# Open
+//@ pos: 120, 340
+SET COUNT: 0
+Baker [Baker Happy]: Good morning, <<player>>! The rolls are still warm.
+	- I'll take one. => Buy
+	- Just looking. => Browse
+	- What's new? => News
+
+# Buy
+IF FUNCTION: HasCoins, 2 = false => Too Poor
+DO: Spend, 2
+SET: boughtRoll = true
+Baker [Portrait = Baker Laughing, Sound = Coins]: That's the last of the poppy seed.|:Enjoy it
+	-- while it's warm.
+=> ##Leave
+
+# Too Poor
+Baker []: Come back when you have two coins.
+=> ##Leave
+
+# Browse
+ADD COUNT: 1
+COUNT > 2 => Tired Baker
+Baker: Take your time.
+=> Open
+
+# Tired Baker
+Baker [Baker Tired]: Are you going to buy something?
+?: Buy a roll? [select = 1] || Rolls cost two coins. && Yes => Buy && No => ##Leave
+
+# News
+IF: boughtRoll = true => ##Leave
+LINE: TodaysNews
+	- Back to the rolls. => Open
+
+## Leave
+Baker: See you tomorrow!
+EXIT

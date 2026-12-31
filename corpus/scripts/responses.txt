@@ -1,0 +1,59 @@
+# Responses
+Baker: Rolls or bread?
+- Rolls => Rolls
+	-   Bread   =>   Bread   
+-Both=>Both
+- => No text
+- No link =>
+-=>
+- Note: a colon is fine. => Rolls
+- <<favorite>> => Rolls
+- To a level => ##Leave
+- With space => ## Leave
+- First => second => third
+- [Rolls] || Bread && Cakes => Rolls
+
+// Blank lines and comments don't end a list.
+
+- Still the same list => Rolls
+This line is dropped, and doesn't end it either.
+- And still => Rolls
+Baker: A new line starts a new list.
+- Cakes => Cakes
+
+// Responses attach to the line before them, whatever its kind.
+SET: rolls = 2
+- After SET => Rolls
+DO: Bake
+- After DO => Rolls
+LINE: Greeting
+- After LINE => Rolls
+SET COUNT 1
+- After SET COUNT => Rolls
+ADD COUNT 1
+- After ADD COUNT => Rolls
+=> Rolls
+- After a link => Rolls
+IF: rolls = 2 => Rolls
+- After IF => Rolls
+IFF: Open = true => Rolls
+- After IF FUNCTION => Rolls
+COUNT > 1 => Rolls
+- After COUNT => Rolls
+?: Which? && Rolls => Rolls && Bread => Bread
+- After a query => Rolls
+EXIT
+- After EXIT => Rolls
+
+# Nothing to answer
+- Dropped => Rolls
+// The list doesn't carry over from the last node.
+- Dropped too => Rolls
+
+# Not responses
+Baker: Rolls?
+- Yes
+- Baker: Without an arrow, a dash is part of the speaker.
+-> Rolls
+– An en dash => Rolls
+* A star => Rolls

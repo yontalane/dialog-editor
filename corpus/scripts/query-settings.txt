@@ -1,0 +1,50 @@
+// The settings pick the response a query starts on, and leave its prompt.
+# Placement
+?: Which roll? [select = 1] && Poppy => Poppy && Rye => Rye
+?: [select = 1] Which roll? && Poppy => Poppy && Rye => Rye
+?: Which [select = 1] roll? && Poppy => Poppy && Rye => Rye
+?:[select=1]&& Poppy => Poppy && Rye => Rye
+?: Which roll? [select = 1] || Baked today. && Poppy => Poppy && Rye => Rye
+? Which roll? [select = 1] && Poppy => Poppy && Rye => Rye
+
+# Not settings
+?: Which roll? || Baked today. [select = 1] && Poppy => Poppy && Rye => Rye
+?: Which roll? && Poppy [select = 1] => Poppy && Rye => Rye
+?: Which roll? [select = 1 && Poppy => Poppy && Rye => Rye
+?: Which roll? ]select = 1[ && Poppy => Poppy && Rye => Rye
+
+# Brackets
+?: Which roll? [] && Poppy => Poppy
+?: Which roll? [any] && Poppy => Poppy
+?: Which [warm] roll? [select = 1] && Poppy => Poppy && Rye => Rye
+?: Which roll? [select = 1] [warm] && Poppy => Poppy && Rye => Rye
+?: Which roll? [warm [select = 1]] && Poppy => Poppy && Rye => Rye
+
+# Keys
+?: Any key with select in it. [Initial Selection = 1] && Poppy => Poppy && Rye => Rye
+?: Any case. [SELECT = 1] && Poppy => Poppy && Rye => Rye
+?: Among others. [mood = warm, select = 1, size = 2] && Poppy => Poppy && Rye => Rye
+?: The last one counts. [select = 1, select = 0] && Poppy => Poppy && Rye => Rye
+?: Unless it isn't a number. [select = 1, select = rye] && Poppy => Poppy && Rye => Rye
+?: Two equals signs. [select = 1 = 0] && Poppy => Poppy && Rye => Rye
+?: Not a key it knows. [start = 1] && Poppy => Poppy && Rye => Rye
+
+# Numbers
+?: Past the end. [select = 9] && Poppy => Poppy && Rye => Rye
+?: Negative. [select = -1] && Poppy => Poppy && Rye => Rye
+?: A plus sign. [select = +1] && Poppy => Poppy && Rye => Rye
+?: Leading zeros. [select = 001] && Poppy => Poppy && Rye => Rye
+?: The largest. [select = 2147483647] && Poppy => Poppy && Rye => Rye
+?: The smallest. [select = -2147483648] && Poppy => Poppy && Rye => Rye
+// Not whole numbers Dialog can hold, so the query starts on 0.
+?: Too large. [select = 2147483648] && Poppy => Poppy && Rye => Rye
+?: A fraction. [select = 1.0] && Poppy => Poppy && Rye => Rye
+?: An exponent. [select = 1e0] && Poppy => Poppy && Rye => Rye
+?: Hexadecimal. [select = 0x1] && Poppy => Poppy && Rye => Rye
+?: A number and more. [select = 1st] && Poppy => Poppy && Rye => Rye
+?: A space after the sign. [select = - 1] && Poppy => Poppy && Rye => Rye
+?: Full-width. [select = １] && Poppy => Poppy && Rye => Rye
+?: Empty. [select =] && Poppy => Poppy && Rye => Rye
+
+# Poppy
+# Rye

@@ -1,0 +1,23 @@
+{
+    "data": {
+        "start": "",
+        "nodes": [],
+        "windowType": "",
+        "data": ""
+    },
+    "randomSelections": [],
+    "warnings": [
+        {
+            "line": 1,
+            "reason": "it comes before the first node (#)"
+        },
+        {
+            "line": 2,
+            "reason": "it comes before the first node (#)"
+        },
+        {
+            "line": 3,
+            "reason": "it comes before the first node (#)"
+        }
+    ]
+}

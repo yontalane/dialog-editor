@@ -1,0 +1,5 @@
+// A start line that names nothing leaves the start empty, even after one that names a node.
+==> Shop
+==>
+# Shop
+Baker: Hello.

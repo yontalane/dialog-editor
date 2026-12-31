@@ -1,0 +1,9 @@
+# Shop
+Baker: Rolls or
+-- bread?
+- Rolls => Shop
+
+// A comment.
+SET: rolls = 2
+Not a line
+=> Shop

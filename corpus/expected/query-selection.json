@@ -163,6 +163,136 @@
                 "level": 1,
                 "lines": [],
                 "data": ""
+            },
+            {
+                "name": "More random queries",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Fixed after random.",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                },
+                                {
+                                    "text": "Rye",
+                                    "link": "Rye"
+                                }
+                            ],
+                            "initialSelection": 1
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Random after fixed.",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                },
+                                {
+                                    "text": "Rye",
+                                    "link": "Rye"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "",
+                        "text": "",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "Two question marks.",
+                            "description": "",
+                            "responses": [
+                                {
+                                    "text": "Poppy",
+                                    "link": "Poppy"
+                                },
+                                {
+                                    "text": "Rye",
+                                    "link": "Rye"
+                                }
+                            ],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
             }
         ],
         "windowType": "",
@@ -172,7 +302,16 @@
         {
             "node": 1,
             "line": 0
+        },
+        {
+            "node": 6,
+            "line": 1
         }
     ],
-    "warnings": []
+    "warnings": [
+        {
+            "line": 18,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        }
+    ]
 }

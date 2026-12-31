@@ -1,0 +1,17 @@
+{
+    "data": {
+        "start": "",
+        "nodes": [
+            {
+                "name": "Shop\rBaker: Dialog sees one long line here.\r=> Shop",
+                "level": 1,
+                "lines": [],
+                "data": ""
+            }
+        ],
+        "windowType": "",
+        "data": ""
+    },
+    "randomSelections": [],
+    "warnings": []
+}

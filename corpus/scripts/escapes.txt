@@ -1,0 +1,28 @@
+\Baker: Escaping doesn't open a node.
+# Escapes
+\Do: Re, mi, fa.
+\SET: rolls = 2
+\If: Only.
+\Exit: That way.
+\Count > 2: Not a test.
+   \   Line: Spaces around the backslash are dropped.
+\?: A question mark. && Yes => Escapes
+\#1 Baker: Not a heading.
+\- Baker: Not a response => Escapes
+\=> Baker: Not a link.
+\/ Baker: Not a comment.
+\==> Baker: Not a start line.
+\Baker [Baker Happy]: Escaping an ordinary speaker changes nothing.
+\\Baker: Only the first backslash goes.
+\-- Baker: Not joined.
+Ba\ker: Elsewhere a backslash is just text \here.
+Baker: Rolls?
+- Yes => Escapes
+\Do: A new line, so the next response is its own.
+- No => Escapes
+
+// Not lines.
+\
+\=> Escapes
+\EXIT
+\- Yes => Escapes

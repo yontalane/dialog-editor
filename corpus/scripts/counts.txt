@@ -1,0 +1,52 @@
+# Tests
+COUNT > 3 => Many
+COUNT>3=>Many
+count < 3 => Few
+Count = 3 => Three
+COUNT == 3 => Three
+COUNT != 3 => Not three
+COUNT >= 3 => Many
+COUNT <= 3 => Few
+   COUNT   >   1 0   =>   ##Many   
+COUNT	>	3	=> Tabs stay
+COUNT > three => Not a number
+COUNT > 3 =>
+// The arrow's own = makes this a test with no condition.
+COUNT => Many
+COUNT > => Many
+
+// Dropped: no link, or two.
+COUNT > 3
+COUNT > 3 => Many => Few
+
+# Set and add
+SET COUNT: 5
+SET COUNT = 5
+SET COUNT 5
+SET COUNT := 5
+SET COUNT5
+SETCOUNT: 5
+setcount=5
+Set Count: -5
+SET COUNT
+SET COUNT: 1 = 2 : 3
+SET COUNT: five
+ADD COUNT: 1
+ADD COUNT = 1
+ADD COUNT 1
+ADDCOUNT: 1
+Add Count: -1
+addcount
+ADD COUNT: + 1
+
+# Not counts
+Count: I'm a vampire.
+Countess: So am I.
+Count Rolls > 3: A speaker.
+Counter => 3: Another.
+Set Counter: And another.
+Setcounter: Same.
+Add Counter: Same.
+SET  COUNT 5
+COUNT 5
+RESET COUNT: 5

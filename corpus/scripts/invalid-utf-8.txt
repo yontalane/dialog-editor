@@ -1,0 +1,4 @@
+# Café
+Baker: Saved as Latin-1, so the é can't be read.
+Baker: A cut-off â‚ euro and a stray ÿ byte.
+=> Café

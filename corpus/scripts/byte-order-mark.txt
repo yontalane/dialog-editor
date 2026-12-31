@@ -1,0 +1,3 @@
+﻿==> Shop
+# Shop
+Baker: The mark at the start of the file is dropped.

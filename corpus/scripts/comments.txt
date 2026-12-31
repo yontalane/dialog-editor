@@ -1,0 +1,21 @@
+/ One slash is enough.
+// Two are usual.
+    // Indented.
+/* Not a block comment: only this line is skipped.
+Baker: This line comes before any node. */
+# Shop
+//@ pos: 10, 20
+//@ color: blue
+//Baker: A line turned off.
+Baker: Hello. // Not a comment: it's part of the text.
+Baker // Smith: Not a comment either.
+Baker: Rolls or bread?
+// A comment between a line and its responses changes nothing.
+- Rolls => Shop
+
+- Bread => Shop
+//
+/
+Baker: 1/2 off.
+// A comment swallows the line joined onto it.
+-- Baker: Never seen.

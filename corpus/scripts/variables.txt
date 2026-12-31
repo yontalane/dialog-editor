@@ -1,0 +1,41 @@
+# Set
+SET: rolls = 2
+SET:rolls=2
+set:   favorite roll   =   poppy seed   
+Set: rolls =
+SET: = 2
+SET:=
+SET: greeting = Hello: how are you?
+SET: greeting = "Hello", <<player>>
+// Dropped: it needs exactly one =.
+SET:
+SET: rolls
+SET: rolls == 2
+SET: rolls = a = b
+SET: rolls = 2 => Shop
+
+# If
+IF: rolls = 2 => Shop
+IF:rolls=2=>Shop
+if:   favorite roll   =   poppy seed   =>   ##Shop   
+If: rolls = => Shop
+IF: = 2 => Shop
+IF: rolls = 2 =>
+IF: greeting = Hello: how are you? => Shop
+// Dropped: it needs one = in the condition, and one arrow.
+IF:
+IF: rolls
+IF: rolls => Shop
+IF: rolls = 2
+IF: rolls == 2 => Shop
+IF: rolls = 2 => Shop => Leave
+IF: rolls > 2 => Shop
+IF rolls = 2 => Shop
+
+# Not variables
+Set : A space before the colon makes it a speaker.
+If : Here too.
+Settler: A speaker.
+Iffy: Another.
+Set [Set Happy]: And another.
+SET rolls = 2

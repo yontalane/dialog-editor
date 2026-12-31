@@ -1,0 +1,57 @@
+# Do
+DO: Bake
+DO:Bake
+do:   Bake   ,   rolls   
+!: Bake
+!:Bake, rolls
+DO: Bake, rolls, 2, poppy seed
+DO: Bake,
+DO: Bake, ,
+DO: , rolls
+DO: ,
+DO:
+!:
+DO: Math, rolls + 2 = total => x
+Do: Re
+
+# Line
+LINE: Greeting
+LINE:Greeting
+line:   Greeting, morning   
+LINE:
+
+# If function
+IF FUNCTION: Has, rolls = true => Shop
+IF FUNC: Has, rolls = true => Shop
+IFF: Has, rolls = true => Shop
+if function:Has,rolls=true=>Shop
+Iff:   Has   ,   rolls   =   true   =>   ##Shop   
+IFF: IsOpen = true => Shop
+IFF: Has, rolls, 2 = true => Shop
+IFF: Has, = true => Shop
+IFF: , rolls = true => Shop
+// The last = splits, so a parameter can hold one.
+IFF: Math, rolls = 2 = true => Shop
+IFF: Has, rolls = true, false => Shop
+IFF: IsOpen = true =>
+IFF: Say: hello = true => Shop
+// With a space, an empty function or result passes.
+IFF: IsOpen = => Shop
+IFF: = true => Shop
+// Without one, it's dropped.
+IFF: IsOpen==> Shop
+IFF:=true => Shop
+IFF:
+IFF: IsOpen
+IFF: IsOpen => Shop
+IFF: IsOpen = true
+IFF: IsOpen = true => Shop => Leave
+
+# Not functions
+Do : A space before the colon makes it a speaker.
+Line [Line Happy]: A speaker.
+Dot: Another.
+! : And another.
+If  Function: Two spaces.
+IF FUNCTION IsOpen = true => Shop
+LINE Greeting
