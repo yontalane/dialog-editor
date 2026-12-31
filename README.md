@@ -22,7 +22,8 @@ GitHub).
 The builds aren't signed yet, so your system warns you the first time:
 
 - **Mac:** open the app and dismiss the warning, then choose "Open Anyway"
-  in System Settings → Privacy & Security.
+  in System Settings → Privacy & Security, and confirm with your password or
+  Touch ID.
 - **Windows:** in the SmartScreen warning, choose "More info", then
   "Run anyway".
 
