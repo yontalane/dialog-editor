@@ -47,6 +47,99 @@ IFF: IsOpen => Shop
 IFF: IsOpen = true
 IFF: IsOpen = true => Shop => Leave
 
+# If function, with each operator
+IFF: Has, rolls = true => Shop
+IFF: Has, rolls == true => Shop
+IFF: Has, rolls != true => Shop
+IFF: CountOf, rolls < 2 => Shop
+IFF: CountOf, rolls <= 2 => Shop
+IFF: CountOf, rolls > 2 => Shop
+IFF: CountOf, rolls >= 2 => Shop
+IFF:Has,rolls==true=>Shop
+IFF:Has,rolls!=true=>Shop
+IFF:CountOf,rolls<2=>Shop
+IFF:CountOf,rolls<=2=>Shop
+IFF:CountOf,rolls>2=>Shop
+IFF:CountOf,rolls>=2=>Shop
+IF FUNCTION: Has, rolls != true => Shop
+IF FUNC: Has, rolls != true => Shop
+IFF: Num > 2 => Shop
+IFF: Num != 2 => Shop
+// The last operator splits, so a parameter can hold others.
+IFF: Compare, rolls > 1 = true => Shop
+IFF: Compare, rolls >= 1 != true => Shop
+IFF: Compare, rolls == bread == true => Shop
+IFF: Math, rolls = 2 != true => Shop
+IFF: Sum, 1 > 2 > 3 => Shop
+IFF: Has, rolls = = true => Shop
+IFF: Has, rolls === true => Shop
+IFF: Has, rolls = !true => Shop
+// After =, == or !=, a < or > splits only if a number follows.
+IFF: Tag = <b> => Shop
+IFF: Tag == <b> => Shop
+IFF: Tag != <b> => Shop
+IFF: Tag = b > c => Shop
+IFF: Tag = b > 2 => Shop
+IFF: Tag = b >= 2 => Shop
+IFF: Tag = b > 2 < c => Shop
+IFF: Tag = b > => Shop
+IFF: Tag > b => Shop
+IFF: Tag > b < c => Shop
+// What counts as a number.
+IFF: Tag = b > -2 => Shop
+IFF: Tag = b > +2 => Shop
+IFF: Tag = b > 2.5 => Shop
+IFF: Tag = b > .5 => Shop
+IFF: Tag = b > 2. => Shop
+IFF: Tag = b > 1e3 => Shop
+IFF: Tag = b > 1E-3 => Shop
+IFF: Tag = b > 3.4e38 => Shop
+IFF: Tag = b > 3.5e38 => Shop
+IFF: Tag = b > 1e99 => Shop
+IFF: Tag = b > 1e-99 => Shop
+IFF: Tag = b > NaN => Shop
+IFF: Tag = b > Infinity => Shop
+IFF: Tag = b > -Infinity => Shop
+IFF: Tag = b > infinity => Shop
+IFF: Tag = b > 0x10 => Shop
+IFF: Tag = b > 1,000 => Shop
+IFF: Tag = b > 1_000 => Shop
+IFF: Tag = b > 1e => Shop
+IFF: Tag = b > . => Shop
+IFF: Tag = b > - 2 => Shop
+IFF: Tag = b > 2f => Shop
+IFF: Tag = b > (2) => Shop
+// The > of an inline name isn't an operator.
+IFF: Has, <<item>> = true => Shop
+IFF:Has,<<item>>=true=>Shop
+IFF: CountOf, <<item>> >= 2 => Shop
+IFF:CountOf,<<item>>>=2=>Shop
+IFF: Has, rolls = <<answer>> => Shop
+IFF: CountOf, rolls > <<max>> => Shop
+IFF: Tag = b > <<max>> => Shop
+// A parameter that ends in an operator character keeps a space before the operator.
+IFF: Said, Hello! = true => Shop
+IFF: Said, Hello! != true => Shop
+IFF: Said, Hello! > 2 => Shop
+IFF: Said, a < = true => Shop
+IFF: Said, a > = true => Shop
+IFF: Said, a = = true => Shop
+IFF: Said, <b> = true => Shop
+IFF: Wow! = true => Shop
+IFF:Said,Hello!=true=>Shop
+// Only a lone = passes with an empty function or result.
+IFF: IsOpen == => Shop
+IFF: IsOpen != => Shop
+IFF: CountOf, rolls > => Shop
+IFF: == true => Shop
+IFF: != true => Shop
+IFF: > 2 => Shop
+// But the function's name can be empty if it has a parameter.
+IFF: , rolls != true => Shop
+// Dropped: no operator.
+IFF: Has, rolls ! true => Shop
+IFF: Has, <<item>> => Shop
+
 # Not functions
 Do : A space before the colon makes it a speaker.
 Line [Line Happy]: A speaker.

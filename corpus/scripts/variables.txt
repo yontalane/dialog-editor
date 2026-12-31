@@ -22,15 +22,76 @@ If: rolls = => Shop
 IF: = 2 => Shop
 IF: rolls = 2 =>
 IF: greeting = Hello: how are you? => Shop
-// Dropped: it needs one = in the condition, and one arrow.
+// Dropped: it needs an operator in the condition, and one arrow.
 IF:
 IF: rolls
 IF: rolls => Shop
 IF: rolls = 2
-IF: rolls == 2 => Shop
 IF: rolls = 2 => Shop => Leave
-IF: rolls > 2 => Shop
 IF rolls = 2 => Shop
+
+# If, with each operator
+IF: rolls = 2 => Shop
+IF: rolls == 2 => Shop
+IF: rolls != 2 => Shop
+IF: rolls < 2 => Shop
+IF: rolls <= 2 => Shop
+IF: rolls > 2 => Shop
+IF: rolls >= 2 => Shop
+IF:rolls==2=>Shop
+IF:rolls!=2=>Shop
+IF:rolls<2=>Shop
+IF:rolls<=2=>Shop
+IF:rolls>2=>Shop
+IF:rolls>=2=>Shop
+if:   favorite roll   !=   poppy seed   =>   ##Shop   
+// The value is only text here, even where the operator compares numbers.
+IF: rolls > max => Shop
+IF: rolls >= -1.5 => Shop
+// The first operator splits, so a value can hold others.
+IF: greeting = Hi! => Shop
+IF: greeting != a = b => Shop
+IF: sum = 1 < 2 => Shop
+IF: rolls = = 2 => Shop
+IF: rolls ! = 2 => Shop
+IF: rolls === 2 => Shop
+IF: rolls =! 2 => Shop
+IF: rolls <> 2 => Shop
+IF: rolls => 2
+// The > of an inline name isn't an operator.
+IF: reply = <<name>> => Shop
+IF: <<name>> = true => Shop
+IF:<<name>>=true=>Shop
+IF: <<name>> >= 2 => Shop
+IF:<<name>>>=2=>Shop
+IF: rolls<<<name>> => Shop
+IF: <<a>><<b>> != <<c>> => Shop
+IF: a<<b = 2 => Shop
+IF: a>>b = 2 => Shop
+// A name that ends in ! keeps a space before the operator.
+IF: wow! = yes => Shop
+IF: wow! == yes => Shop
+IF: wow! != yes => Shop
+IF: wow!  > 2 => Shop
+IF:wow!=yes => Shop
+// A blank value passes with any operator.
+IF: rolls == => Shop
+IF: rolls != => Shop
+IF: rolls < => Shop
+IF: rolls >= => Shop
+IF: rolls==>Shop
+IF: rolls>=>Shop
+// A blank name passes only with a lone =.
+IF: = => Shop
+IF:= 2 => Shop
+IF: == 2 => Shop
+IF:!= 2 => Shop
+IF: < 2 => Shop
+IF: >= 2 => Shop
+// Dropped: no operator.
+IF: rolls ! 2 => Shop
+IF: <<name>> => Shop
+IF: => Shop
 
 # Not variables
 Set : A space before the colon makes it a speaker.

@@ -230,3 +230,36 @@ Baker: Joined
 ­--­here.
 ­// Comment
 ­
+# Left-to-right mark
+‎# Left-to-right mark heading‎
+‎Baker‎:‎Text.‎
+SET:‎rolls‎=‎2‎
+=>‎Shop‎
+- Yes‎=>‎Shop‎
+‎- No => Shop
+Baker: Joined
+‎--‎here.
+‎// Comment
+‎
+# Right-to-left mark
+‏# Right-to-left mark heading‏
+‏Baker‏:‏Text.‏
+SET:‏rolls‏=‏2‏
+=>‏Shop‏
+- Yes‏=>‏Shop‏
+‏- No => Shop
+Baker: Joined
+‏--‏here.
+‏// Comment
+‏
+# Left-to-right embedding
+‪# Left-to-right embedding heading‪
+‪Baker‪:‪Text.‪
+SET:‪rolls‪=‪2‪
+=>‪Shop‪
+- Yes‪=>‪Shop‪
+‪- No => Shop
+Baker: Joined
+‪--‪here.
+‪// Comment
+‪

@@ -32,3 +32,230 @@ Baker [​Baker Happy]: Portrait.
 E​XIT
 IF: rolls = 2 =​> Shop
 CO​UNT > 2 => Shop
+# A byte order mark, before a keyword or inside it
+﻿=> Shop
+﻿DO: Bake
+﻿SET: rolls = 2
+﻿IF: rolls = 2 => Shop
+﻿IFF: IsOpen = true => Shop
+﻿LINE: Greeting
+﻿COUNT > 2 => Shop
+﻿SET COUNT 5
+﻿?: Rolls? && Yes => Shop && No => Shop
+﻿EXIT
+EXIT﻿
+﻿==> Shop
+D﻿O: Bake
+DO﻿: Bake
+DO:﻿ Bake
+Baker: One
+=﻿> Shop
+=>﻿ Shop
+Baker: Two
+- Yes =﻿> Shop
+- Yes ﻿=> Shop
+-﻿- joined?
+Baker [﻿Baker Happy]: Portrait.
+Baker [Typ﻿ing = Tick]: Setting.
+E﻿XIT
+CO﻿UNT > 2 => Shop
+SET COUNT﻿5
+IF: rolls = 2 =﻿> Shop
+IF: rolls !﻿= 2 => Shop
+IF: rolls ﻿>= 2 => Shop
+IFF: Has, rolls =﻿= true => Shop
+IFF: Tag = b > ﻿2 => Shop
+IFF: Has, <﻿<item>> = true => Shop
+Baker: Three|﻿:lines.
+?: Rolls? &﻿& Yes => Shop && No => Shop
+# A zero-width joiner, before a keyword or inside it
+‍=> Shop
+‍DO: Bake
+‍SET: rolls = 2
+‍IF: rolls = 2 => Shop
+‍IFF: IsOpen = true => Shop
+‍LINE: Greeting
+‍COUNT > 2 => Shop
+‍SET COUNT 5
+‍?: Rolls? && Yes => Shop && No => Shop
+‍EXIT
+EXIT‍
+‍==> Shop
+D‍O: Bake
+DO‍: Bake
+DO:‍ Bake
+Baker: One
+=‍> Shop
+=>‍ Shop
+Baker: Two
+- Yes =‍> Shop
+- Yes ‍=> Shop
+-‍- joined?
+Baker [‍Baker Happy]: Portrait.
+Baker [Typ‍ing = Tick]: Setting.
+E‍XIT
+CO‍UNT > 2 => Shop
+SET COUNT‍5
+IF: rolls = 2 =‍> Shop
+IF: rolls !‍= 2 => Shop
+IF: rolls ‍>= 2 => Shop
+IFF: Has, rolls =‍= true => Shop
+IFF: Tag = b > ‍2 => Shop
+IFF: Has, <‍<item>> = true => Shop
+Baker: Three|‍:lines.
+?: Rolls? &‍& Yes => Shop && No => Shop
+# A left-to-right mark, before a keyword or inside it
+‎=> Shop
+‎DO: Bake
+‎SET: rolls = 2
+‎IF: rolls = 2 => Shop
+‎IFF: IsOpen = true => Shop
+‎LINE: Greeting
+‎COUNT > 2 => Shop
+‎SET COUNT 5
+‎?: Rolls? && Yes => Shop && No => Shop
+‎EXIT
+EXIT‎
+‎==> Shop
+D‎O: Bake
+DO‎: Bake
+DO:‎ Bake
+Baker: One
+=‎> Shop
+=>‎ Shop
+Baker: Two
+- Yes =‎> Shop
+- Yes ‎=> Shop
+-‎- joined?
+Baker [‎Baker Happy]: Portrait.
+Baker [Typ‎ing = Tick]: Setting.
+E‎XIT
+CO‎UNT > 2 => Shop
+SET COUNT‎5
+IF: rolls = 2 =‎> Shop
+IF: rolls !‎= 2 => Shop
+IF: rolls ‎>= 2 => Shop
+IFF: Has, rolls =‎= true => Shop
+IFF: Tag = b > ‎2 => Shop
+IFF: Has, <‎<item>> = true => Shop
+Baker: Three|‎:lines.
+?: Rolls? &‎& Yes => Shop && No => Shop
+# A right-to-left mark, before a keyword or inside it
+‏=> Shop
+‏DO: Bake
+‏SET: rolls = 2
+‏IF: rolls = 2 => Shop
+‏IFF: IsOpen = true => Shop
+‏LINE: Greeting
+‏COUNT > 2 => Shop
+‏SET COUNT 5
+‏?: Rolls? && Yes => Shop && No => Shop
+‏EXIT
+EXIT‏
+‏==> Shop
+D‏O: Bake
+DO‏: Bake
+DO:‏ Bake
+Baker: One
+=‏> Shop
+=>‏ Shop
+Baker: Two
+- Yes =‏> Shop
+- Yes ‏=> Shop
+-‏- joined?
+Baker [‏Baker Happy]: Portrait.
+Baker [Typ‏ing = Tick]: Setting.
+E‏XIT
+CO‏UNT > 2 => Shop
+SET COUNT‏5
+IF: rolls = 2 =‏> Shop
+IF: rolls !‏= 2 => Shop
+IF: rolls ‏>= 2 => Shop
+IFF: Has, rolls =‏= true => Shop
+IFF: Tag = b > ‏2 => Shop
+IFF: Has, <‏<item>> = true => Shop
+Baker: Three|‏:lines.
+?: Rolls? &‏& Yes => Shop && No => Shop
+# A left-to-right embedding, before a keyword or inside it
+‪=> Shop
+‪DO: Bake
+‪SET: rolls = 2
+‪IF: rolls = 2 => Shop
+‪IFF: IsOpen = true => Shop
+‪LINE: Greeting
+‪COUNT > 2 => Shop
+‪SET COUNT 5
+‪?: Rolls? && Yes => Shop && No => Shop
+‪EXIT
+EXIT‪
+‪==> Shop
+D‪O: Bake
+DO‪: Bake
+DO:‪ Bake
+Baker: One
+=‪> Shop
+=>‪ Shop
+Baker: Two
+- Yes =‪> Shop
+- Yes ‪=> Shop
+-‪- joined?
+Baker [‪Baker Happy]: Portrait.
+Baker [Typ‪ing = Tick]: Setting.
+E‪XIT
+CO‪UNT > 2 => Shop
+SET COUNT‪5
+IF: rolls = 2 =‪> Shop
+IF: rolls !‪= 2 => Shop
+IF: rolls ‪>= 2 => Shop
+IFF: Has, rolls =‪= true => Shop
+IFF: Tag = b > ‪2 => Shop
+IFF: Has, <‪<item>> = true => Shop
+Baker: Three|‪:lines.
+?: Rolls? &‪& Yes => Shop && No => Shop
+# A Mongolian separator, before a keyword or inside it
+᠎=> Shop
+᠎DO: Bake
+᠎SET: rolls = 2
+᠎IF: rolls = 2 => Shop
+᠎IFF: IsOpen = true => Shop
+᠎LINE: Greeting
+᠎COUNT > 2 => Shop
+᠎SET COUNT 5
+᠎?: Rolls? && Yes => Shop && No => Shop
+᠎EXIT
+EXIT᠎
+᠎==> Shop
+D᠎O: Bake
+DO᠎: Bake
+DO:᠎ Bake
+Baker: One
+=᠎> Shop
+=>᠎ Shop
+Baker: Two
+- Yes =᠎> Shop
+- Yes ᠎=> Shop
+-᠎- joined?
+Baker [᠎Baker Happy]: Portrait.
+Baker [Typ᠎ing = Tick]: Setting.
+E᠎XIT
+CO᠎UNT > 2 => Shop
+SET COUNT᠎5
+IF: rolls = 2 =᠎> Shop
+IF: rolls !᠎= 2 => Shop
+IF: rolls ᠎>= 2 => Shop
+IFF: Has, rolls =᠎= true => Shop
+IFF: Tag = b > ᠎2 => Shop
+IFF: Has, <᠎<item>> = true => Shop
+Baker: Three|᠎:lines.
+?: Rolls? &᠎& Yes => Shop && No => Shop
+# Numbers after a >
+IFF: Tag = b > 2=> Shop
+IFF: Tag = b >2 => Shop
+IFF: Tag = b >　2=> Shop
+IFF: Tag = b >	2	=> Shop
+IFF: Tag = b >2=> Shop
+IFF: Tag = b >2=> Shop
+IFF: Tag = b >２=> Shop
+IFF: Tag = b >٢=> Shop
+IFF: Tag = b >−2=> Shop
+IFF: Tag = b >∞=> Shop
