@@ -1,0 +1,77 @@
+# Tests and builds the app on macOS and Windows on every push. The builds
+# aren't signed by a registered developer, so both systems warn on first open.
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a branch makes the run for the older one pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            runner: macos-latest
+            rust-targets: aarch64-apple-darwin x86_64-apple-darwin
+            # One app for both Apple silicon and Intel Macs.
+            build-args: --target universal-apple-darwin --bundles dmg
+            artifact: dialog-writer-macos
+            path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          - name: Windows
+            runner: windows-latest
+            rust-targets: x86_64-pc-windows-msvc
+            build-args: --bundles nsis
+            artifact: dialog-writer-windows
+            path: src-tauri/target/release/bundle/nsis/*.exe
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add ${{ matrix.rust-targets }}
+
+      - run: npm ci
+
+      - name: Check types
+        run: npm run check
+
+      - name: Test the front end
+        run: npm test
+
+      # The Rust code embeds the built page, so build the page first.
+      - name: Test the Rust side
+        run: |
+          npm run build
+          cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+      - name: Build the app
+        run: npm run tauri build -- ${{ matrix.build-args }}
+        env:
+          # Ad-hoc signing: without any signature, Apple silicon calls a
+          # downloaded app damaged and won't open it.
+          APPLE_SIGNING_IDENTITY: "-"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.path }}
+          if-no-files-found: error

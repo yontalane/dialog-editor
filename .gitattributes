@@ -1,0 +1,3 @@
+# Keep every file byte for byte on checkout: Git on Windows would otherwise
+# change line endings, which the format and its tests depend on.
+* -text

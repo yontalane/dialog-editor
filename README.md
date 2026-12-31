@@ -6,10 +6,25 @@ Unity package: a text editor that knows the script format and the Unity
 project around it, with project add-ons for what's particular to one game.
 It works for any game that uses Dialog, and doesn't need Unity open.
 
-**Status:** in development. There's nothing to download yet.
+**Status:** in development. There are no releases yet, only test builds.
 
 Planned for macOS and Windows. See the [roadmap](docs/roadmap.md) for
 what each milestone brings.
+
+## Test builds
+
+Every push is tested and built for both systems. To get a build, open a
+successful run on the
+[Actions page](https://github.com/yontalane/dialog-editor/actions/workflows/ci.yml)
+and download it from "Artifacts" at the bottom (you need to be signed in to
+GitHub).
+
+The builds aren't signed yet, so your system warns you the first time:
+
+- **Mac:** open the app and dismiss the warning, then choose "Open Anyway"
+  in System Settings → Privacy & Security.
+- **Windows:** in the SmartScreen warning, choose "More info", then
+  "Run anyway".
 
 ## Building it
 
