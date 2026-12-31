@@ -1,0 +1,103 @@
+{
+    "data": {
+        "start": "",
+        "nodes": [
+            {
+                "name": "Start",
+                "level": 1,
+                "lines": [
+                    {
+                        "speaker": "Baker",
+                        "text": "This line is joined to this one.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    },
+                    {
+                        "speaker": "Baker",
+                        "text": "Fine.",
+                        "portrait": "",
+                        "typing": "",
+                        "typingLoop": "",
+                        "sound": "",
+                        "voice": "",
+                        "link": "",
+                        "responses": [],
+                        "data": "",
+                        "ifDialogCount": "",
+                        "setDialogCount": "",
+                        "addDialogCount": "",
+                        "ifFunction": "",
+                        "ifVar": "",
+                        "elseIf": false,
+                        "endIf": false,
+                        "exit": false,
+                        "setVar": {
+                            "key": "",
+                            "value": ""
+                        },
+                        "query": {
+                            "text": "",
+                            "description": "",
+                            "responses": [],
+                            "initialSelection": 0
+                        },
+                        "callFunction": "",
+                        "lineBuilderFunction": ""
+                    }
+                ],
+                "data": ""
+            }
+        ],
+        "windowType": "",
+        "data": ""
+    },
+    "randomSelections": [],
+    "warnings": [
+        {
+            "line": 1,
+            "reason": "it comes before the first node (#)"
+        },
+        {
+            "line": 3,
+            "reason": "a response must follow a line in the same node"
+        },
+        {
+            "line": 6,
+            "reason": "it isn't a recognized line: a spoken line needs a colon after the speaker"
+        },
+        {
+            "line": 7,
+            "reason": "it starts with a keyword but isn't in that keyword's form"
+        },
+        {
+            "line": 8,
+            "reason": "a start line (==>) must come before the first node"
+        }
+    ]
+}

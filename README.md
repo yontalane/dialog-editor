@@ -46,7 +46,8 @@ npm run check                     # types
 (cd src-tauri && cargo test)      # Rust tests
 ```
 
-`samples/` has a few scripts to try it on.
+`samples/` has a few scripts to try it on. [`corpus/`](corpus/README.md) holds
+the scripts that check the app's parser against Dialog's.
 
 ## License
 

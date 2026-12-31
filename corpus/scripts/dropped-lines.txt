@@ -1,0 +1,9 @@
+Baker: This comes before any node.
+# Start
+- Hello => Start
+Baker: This line is joined
+-- to this one.
+This line has no colon.
+SET: Rolls
+==> Start
+Baker: Fine.

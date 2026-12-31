@@ -1,0 +1,10 @@
+# Unity writes everything else here again on each run.
+/*
+!/.gitignore
+!/Assets/
+!/Packages/
+/Packages/*
+!/Packages/manifest.json
+!/ProjectSettings/
+/ProjectSettings/*
+!/ProjectSettings/ProjectVersion.txt

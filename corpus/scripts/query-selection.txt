@@ -1,0 +1,12 @@
+# Fixed
+?: Which roll? [select = 1] && Poppy => Poppy && Rye => Rye
+
+# Random
+?: Which roll? [select = ?] && Poppy => Poppy && Rye => Rye && Plain => Plain
+
+# Random with one response
+?: Which roll? [select = ?] && Poppy => Poppy
+
+# Poppy
+# Rye
+# Plain
