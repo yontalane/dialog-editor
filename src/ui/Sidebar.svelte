@@ -4,8 +4,15 @@
   let { workspace }: { workspace: Workspace } = $props();
 
   const openPath = $derived(workspace.script?.path);
+  const isProject = $derived(workspace.folder?.isProject);
+  /** The scripts by folder. Every one of a project's is under `Assets/`, so that goes unsaid. */
+  const { compare } = new Intl.Collator(undefined, { numeric: true });
   const groups = $derived(
-    Map.groupBy(workspace.folder?.scripts ?? [], (path) => path.slice(0, Math.max(0, path.lastIndexOf("/")))),
+    Array.from(
+      Map.groupBy(workspace.folder?.scripts ?? [], (path) =>
+        path.slice(isProject ? "Assets/".length : 0, Math.max(0, path.lastIndexOf("/"))),
+      ),
+    ).toSorted(([a], [b]) => compare(a, b)),
   );
 </script>
 
@@ -29,7 +36,7 @@
       {/each}
     </ul>
   {:else}
-    <p>No .txt files in this folder.</p>
+    <p>No scripts {isProject ? "under Assets/" : "in this folder"}. A script is a .txt file with at least one # heading.</p>
   {/each}
 </nav>
 

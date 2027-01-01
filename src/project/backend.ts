@@ -3,8 +3,23 @@ import { message } from "@tauri-apps/plugin-dialog";
 
 export interface Folder {
   name: string;
+  /** Whether it's a Unity project, whose scripts are all under `Assets/`. */
+  isProject: boolean;
   /** Paths relative to the folder, with `/` between the parts. */
   scripts: string[];
+}
+
+/** A recently opened folder. */
+export interface Recent {
+  name: string;
+  path: string;
+}
+
+/** What's remembered for this user. */
+export interface Preferences {
+  /** Latest first. */
+  recents: Recent[];
+  showMetadata: boolean;
 }
 
 export type UnsavedChoice = "save" | "discard" | "cancel";
@@ -13,6 +28,9 @@ export type UnsavedChoice = "save" | "discard" | "cancel";
 export interface Backend {
   /** Asks for a folder and opens it. `null` if the user cancels. */
   openFolder(): Promise<Folder | null>;
+  openRecent(path: string): Promise<Folder>;
+  forgetRecent(path: string): Promise<void>;
+  preferences(): Promise<Preferences>;
   readScript(script: string): Promise<string>;
   writeScript(script: string, text: string): Promise<void>;
   askUnsaved(script: string): Promise<UnsavedChoice>;
@@ -20,6 +38,9 @@ export interface Backend {
 
 export const tauriBackend: Backend = {
   openFolder: () => invoke("open_folder"),
+  openRecent: (path) => invoke("open_recent", { path }),
+  forgetRecent: (path) => invoke("forget_recent", { path }),
+  preferences: () => invoke("preferences"),
   readScript: (script) => invoke("read_script", { script }),
   writeScript: (script, text) => invoke("write_script", { script, text }),
   async askUnsaved(script) {

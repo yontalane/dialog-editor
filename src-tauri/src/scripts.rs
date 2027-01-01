@@ -5,12 +5,23 @@ use std::fs;
 use std::io;
 use std::path::{Component, Path, PathBuf};
 
-/// Every `.txt` file in the folder and its subfolders. Hidden folders and
-/// linked folders are skipped, and so is a subfolder that can't be read.
+/// Whether the folder is a Unity project's root.
+pub fn is_project(root: &Path) -> bool {
+    root.join("Assets").is_dir()
+}
+
+/// The scripts: every `.txt` file with at least one heading, under a Unity
+/// project's `Assets/`, or anywhere in a folder that isn't a project. Hidden
+/// folders, linked folders and what Unity ignores (a name ending in `~`) are
+/// skipped, and so is a subfolder or a file that can't be read.
 pub fn list(root: &Path) -> io::Result<Vec<String>> {
     let mut found = Vec::new();
     let mut folders = Vec::new();
-    collect(root, "", &mut found, &mut folders)?;
+    if is_project(root) {
+        collect(&root.join("Assets"), "Assets/", &mut found, &mut folders)?;
+    } else {
+        collect(root, "", &mut found, &mut folders)?;
+    }
     while let Some(folder) = folders.pop() {
         let _ = collect(
             &root.join(&folder),
@@ -32,16 +43,36 @@ fn collect(
     for entry in fs::read_dir(folder)? {
         let entry = entry?;
         let name = entry.file_name();
-        let Some(name) = name.to_str().filter(|name| !name.starts_with('.')) else {
+        let Some(name) = name
+            .to_str()
+            .filter(|name| !name.starts_with('.') && !name.ends_with('~'))
+        else {
             continue;
         };
         if entry.file_type()?.is_dir() {
             folders.push(format!("{prefix}{name}"));
-        } else if is_script(Path::new(name)) && entry.path().is_file() {
+        } else if is_text(Path::new(name)) && has_heading(&entry.path()) {
             found.push(format!("{prefix}{name}"));
         }
     }
     Ok(())
+}
+
+/// Whether any line starts with `#`, as a node's heading does to Dialog. A
+/// `\r` counts as a line break here, so that a file with only those is listed
+/// and its problem can be shown.
+fn has_heading(file: &Path) -> bool {
+    // Not a pipe or a device, which could block the read.
+    if !file.is_file() {
+        return false;
+    }
+    let Ok(bytes) = fs::read(file) else {
+        return false;
+    };
+    String::from_utf8_lossy(&bytes)
+        .trim_start_matches('\u{feff}')
+        .split(['\n', '\r'])
+        .any(|line| line.trim_start().starts_with('#'))
 }
 
 pub fn read(root: &Path, script: &str) -> Result<String, String> {
@@ -62,13 +93,13 @@ fn locate(root: &Path, script: &str) -> Result<PathBuf, String> {
     let inside = relative
         .components()
         .all(|part| matches!(part, Component::Normal(_)));
-    if !inside || !is_script(relative) {
+    if !inside || !is_text(relative) {
         return Err(format!("{script} isn't a script in the open folder."));
     }
     Ok(root.join(relative))
 }
 
-fn is_script(path: &Path) -> bool {
+fn is_text(path: &Path) -> bool {
     path.extension()
         .is_some_and(|extension| extension.eq_ignore_ascii_case("txt"))
 }
@@ -101,6 +132,40 @@ mod tests {
         assert_eq!(
             list(root.path()).unwrap(),
             ["a.TXT", "b.txt", "one/two/c.txt"]
+        );
+    }
+
+    #[test]
+    fn lists_only_files_with_a_heading() {
+        let root = folder(&[]);
+        for (file, text) in [
+            ("plain.txt", "Just a license.\nSee #4.\n"),
+            ("empty.txt", ""),
+            ("indented.txt", "// note\r\n\t## Node\r\n"),
+            ("marked.txt", "\u{feff}# Start"),
+            ("returns.txt", "// note\r# Start\r"),
+        ] {
+            fs::write(root.path().join(file), text).unwrap();
+        }
+        assert_eq!(
+            list(root.path()).unwrap(),
+            ["indented.txt", "marked.txt", "returns.txt"]
+        );
+    }
+
+    #[test]
+    fn a_project_is_searched_under_assets_only() {
+        let root = folder(&[
+            "Assets/a.txt",
+            "Assets/Level/Scripts/b.txt",
+            "Assets/Samples~/c.txt",
+            "Packages/d.txt",
+            "e.txt",
+        ]);
+        assert!(is_project(root.path()));
+        assert_eq!(
+            list(root.path()).unwrap(),
+            ["Assets/Level/Scripts/b.txt", "Assets/a.txt"]
         );
     }
 

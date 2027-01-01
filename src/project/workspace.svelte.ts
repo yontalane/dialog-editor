@@ -1,6 +1,6 @@
 import type { EditorState, Text } from "@codemirror/state";
 import { createEditorState } from "../editor/setup";
-import type { Backend, Folder } from "./backend";
+import type { Backend, Folder, Recent } from "./backend";
 import { decode, encode, type TextFormat } from "./textFormat";
 
 /** A script as it was when opened. A new object each time one is opened. */
@@ -10,12 +10,17 @@ export interface OpenScript {
   initialState: EditorState;
 }
 
-/** The open folder, the open script, and whether it has unsaved changes. */
+/** The recent folders, the open one and its open script, and whether that has unsaved changes. */
 export class Workspace {
   folder = $state.raw<Folder | null>(null);
   script = $state.raw<OpenScript | null>(null);
   dirty = $state(false);
   error = $state<string | null>(null);
+  recents = $state.raw<Recent[]>([]);
+  /** Whether the `//@` lines are shown, as the View menu has it. */
+  showMetadata = $state(false);
+  /** True while a recent folder is being read, which can wait on a system prompt. */
+  opening = $state(false);
 
   #backend: Backend;
   #text: Text | null = null;
@@ -32,16 +37,49 @@ export class Workspace {
     this.dirty = !text.eq(this.#savedText!);
   }
 
+  /** Reads what's remembered for this user. Call once, at the start. */
+  async loadPreferences() {
+    try {
+      const { recents, showMetadata } = await this.#backend.preferences();
+      this.recents = recents;
+      this.showMetadata = showMetadata;
+    } catch (error) {
+      this.error = String(error);
+    }
+  }
+
   openFolder() {
     return this.#run(async () => {
       if (!(await this.#settleChanges())) return;
       const folder = await this.#backend.openFolder();
-      if (!folder) return;
-      const { compare } = new Intl.Collator(undefined, { numeric: true });
-      this.folder = { ...folder, scripts: folder.scripts.toSorted(compare) };
-      this.script = null;
-      this.#text = this.#savedText = null;
-      this.dirty = false;
+      if (folder) await this.#show(folder);
+    });
+  }
+
+  openRecent(path: string) {
+    return this.#run(async () => {
+      if (!(await this.#settleChanges())) return;
+      this.opening = true;
+      try {
+        await this.#show(await this.#backend.openRecent(path));
+      } finally {
+        this.opening = false;
+      }
+    });
+  }
+
+  /** Takes a folder off the recent ones. */
+  forgetRecent(path: string) {
+    return this.#run(async () => {
+      await this.#backend.forgetRecent(path);
+      this.recents = this.recents.filter((recent) => recent.path !== path);
+    });
+  }
+
+  /** Goes back to the start screen. */
+  closeFolder() {
+    return this.#run(async () => {
+      if (await this.#settleChanges()) this.#reset(null);
     });
   }
 
@@ -62,7 +100,22 @@ export class Workspace {
 
   /** Whether the window may close: false if the user cancels or a save fails. */
   async canClose(): Promise<boolean> {
+    // With nothing to lose, closing doesn't wait on a folder that's slow to open.
+    if (!this.dirty) return true;
     return (await this.#run(() => this.#settleChanges())) ?? false;
+  }
+
+  async #show(folder: Folder) {
+    const { compare } = new Intl.Collator(undefined, { numeric: true });
+    this.#reset({ ...folder, scripts: folder.scripts.toSorted(compare) });
+    this.recents = (await this.#backend.preferences()).recents;
+  }
+
+  #reset(folder: Folder | null) {
+    this.folder = folder;
+    this.script = null;
+    this.#text = this.#savedText = null;
+    this.dirty = false;
   }
 
   async #save() {

@@ -1,10 +1,11 @@
 mod menu;
 mod scripts;
+mod settings;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Manager, State};
 use tauri_plugin_dialog::DialogExt;
 
 /// The open folder. Only the folder picker sets it, so the interface can't
@@ -23,9 +24,51 @@ impl OpenFolder {
 }
 
 #[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 struct Folder {
     name: String,
+    is_project: bool,
     scripts: Vec<String>,
+}
+
+/// A recently opened folder, for the start screen.
+#[derive(serde::Serialize)]
+struct Recent {
+    name: String,
+    path: String,
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct Preferences {
+    recents: Vec<Recent>,
+    show_metadata: bool,
+}
+
+struct UserSettings(Mutex<settings::Store>);
+
+fn name_of(folder: &Path) -> String {
+    folder
+        .file_name()
+        .unwrap_or(folder.as_os_str())
+        .to_string_lossy()
+        .into_owned()
+}
+
+/// Makes a folder the open one and remembers it.
+fn open_at(path: PathBuf, open: &OpenFolder, user: &UserSettings) -> Result<Folder, String> {
+    let name = name_of(&path);
+    let scripts = scripts::list(&path).map_err(|e| format!("Couldn't open {name}: {e}"))?;
+    let is_project = scripts::is_project(&path);
+    let mut store = user.0.lock().unwrap();
+    store.remember(&path);
+    store.save();
+    *open.0.lock().unwrap() = Some(path);
+    Ok(Folder {
+        name,
+        is_project,
+        scripts,
+    })
 }
 
 /// Asks for a folder and opens it. `None` if the user cancels.
@@ -33,19 +76,58 @@ struct Folder {
 async fn open_folder(
     app: AppHandle,
     open: State<'_, OpenFolder>,
+    user: State<'_, UserSettings>,
 ) -> Result<Option<Folder>, String> {
     let Some(picked) = app.dialog().file().blocking_pick_folder() else {
         return Ok(None);
     };
     let path = picked.into_path().map_err(|e| e.to_string())?;
-    let name = path
-        .file_name()
-        .unwrap_or(path.as_os_str())
-        .to_string_lossy()
-        .into_owned();
-    let scripts = scripts::list(&path).map_err(|e| format!("Couldn't open {name}: {e}"))?;
-    *open.0.lock().unwrap() = Some(path);
-    Ok(Some(Folder { name, scripts }))
+    open_at(path, &open, &user).map(Some)
+}
+
+/// Opens one of the recent folders again. Only those: the interface can't name
+/// any other. Off the main thread, since macOS may ask permission first.
+#[tauri::command(async)]
+fn open_recent(
+    open: State<'_, OpenFolder>,
+    user: State<'_, UserSettings>,
+    path: &str,
+) -> Result<Folder, String> {
+    let recent = user
+        .0
+        .lock()
+        .unwrap()
+        .settings
+        .recents
+        .iter()
+        .find(|recent| recent.to_string_lossy() == path)
+        .cloned()
+        .ok_or_else(|| format!("{path} isn't a recent folder."))?;
+    open_at(recent, &open, &user)
+}
+
+#[tauri::command]
+fn forget_recent(user: State<'_, UserSettings>, path: &str) {
+    let mut store = user.0.lock().unwrap();
+    store.forget(Path::new(path));
+    store.save();
+}
+
+#[tauri::command]
+fn preferences(user: State<'_, UserSettings>) -> Preferences {
+    let store = user.0.lock().unwrap();
+    Preferences {
+        recents: store
+            .settings
+            .recents
+            .iter()
+            .map(|folder| Recent {
+                name: name_of(folder),
+                path: folder.to_string_lossy().into_owned(),
+            })
+            .collect(),
+        show_metadata: store.settings.show_metadata,
+    }
 }
 
 #[tauri::command(async)]
@@ -62,10 +144,20 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(OpenFolder::default())
-        .menu(menu::build)
+        // Here rather than on the builder: the menu shows what the settings hold.
+        .setup(|app| {
+            let file = app.path().app_config_dir()?.join("settings.json");
+            let store = settings::Store::load(file);
+            app.set_menu(menu::build(app.handle(), store.settings.show_metadata)?)?;
+            app.manage(UserSettings(Mutex::new(store)));
+            Ok(())
+        })
         .on_menu_event(menu::chosen)
         .invoke_handler(tauri::generate_handler![
             open_folder,
+            open_recent,
+            forget_recent,
+            preferences,
             read_script,
             write_script
         ])

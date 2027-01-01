@@ -5,7 +5,7 @@ use tauri::menu::{
 };
 use tauri::{AppHandle, Emitter, Manager, Runtime};
 
-pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
+pub fn build<R: Runtime>(app: &AppHandle<R>, show_metadata: bool) -> tauri::Result<Menu<R>> {
     let item =
         |id: &str, text: &str, keys: Option<&str>| MenuItem::with_id(app, id, text, true, keys);
     // CodeMirror handles these keys itself. On a Mac the menu only gets a key
@@ -26,7 +26,8 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     )?;
 
     let mut file = SubmenuBuilder::new(app, "File")
-        .item(&item("open", "Open Folder…", Some("CmdOrCtrl+O"))?)
+        .item(&item("open", "Open Project…", Some("CmdOrCtrl+O"))?)
+        .item(&item("close-project", "Close Project", None)?)
         .item(&item("save", "Save", Some("CmdOrCtrl+S"))?)
         .separator();
     file = if cfg!(target_os = "macos") {
@@ -47,8 +48,14 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         .item(&item("find", "Find…", edit_keys("CmdOrCtrl+F"))?);
 
     // It checks and unchecks itself, and the interface follows along.
-    let metadata =
-        CheckMenuItem::with_id(app, "metadata", "Show //@ Lines", true, false, None::<&str>)?;
+    let metadata = CheckMenuItem::with_id(
+        app,
+        "metadata",
+        "Show //@ Lines",
+        true,
+        show_metadata,
+        None::<&str>,
+    )?;
     let view = SubmenuBuilder::new(app, "View").item(&metadata);
 
     let mut menu = MenuBuilder::new(app);
@@ -96,6 +103,14 @@ pub fn chosen<R: Runtime>(app: &AppHandle<R>, event: MenuEvent) {
             Some(window) => drop(window.close()),
             None => app.exit(0),
         },
-        id => drop(app.emit("menu", id)),
+        id => {
+            if id == "metadata" {
+                let user = app.state::<crate::UserSettings>();
+                let mut store = user.0.lock().unwrap();
+                store.settings.show_metadata = !store.settings.show_metadata;
+                store.save();
+            }
+            drop(app.emit("menu", id));
+        }
     }
 }

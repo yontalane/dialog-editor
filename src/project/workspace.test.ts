@@ -9,9 +9,25 @@ let asked: number;
 let writeFails: boolean;
 let duringWrite: () => void;
 let workspace: Workspace;
+let recents: string[];
+let slowOpen: Promise<void> | undefined;
+
+const folder = () => ({ name: "town", isProject: false, scripts: Object.keys(files) });
 
 const backend: Backend = {
-  openFolder: async () => ({ name: "town", scripts: Object.keys(files) }),
+  openFolder: async () => {
+    recents = ["/town", ...recents.filter((path) => path !== "/town")];
+    return folder();
+  },
+  openRecent: async (path) => {
+    await slowOpen;
+    if (path === "/gone") throw "Couldn't open gone";
+    return folder();
+  },
+  forgetRecent: async (path) => {
+    recents = recents.filter((recent) => recent !== path);
+  },
+  preferences: async () => ({ recents: recents.map((path) => ({ name: path.slice(1), path })), showMetadata: true }),
   readScript: async (script) => {
     if (!(script in files)) throw `Couldn't open ${script}`;
     return files[script];
@@ -35,6 +51,8 @@ beforeEach(async () => {
   asked = 0;
   writeFails = false;
   duringWrite = () => {};
+  recents = ["/gone"];
+  slowOpen = undefined;
   workspace = new Workspace(backend);
   await workspace.openFolder();
   await workspace.openScript("Ch2.txt");
@@ -111,4 +129,47 @@ test.each([
   type("# Edited\n");
   answer = choice;
   expect(await workspace.canClose()).toBe(closes);
+});
+
+const recentPaths = () => workspace.recents.map(({ path }) => path);
+
+test("what's remembered for the user is read at the start", async () => {
+  workspace = new Workspace(backend);
+  await workspace.loadPreferences();
+  expect(recentPaths()).toEqual(["/town", "/gone"]);
+  expect(workspace.showMetadata).toBe(true);
+});
+
+test("opening a folder puts it at the top of the recent ones", () => {
+  expect(recentPaths()).toEqual(["/town", "/gone"]);
+});
+
+test("a recent folder that can't be opened leaves things as they were", async () => {
+  await workspace.openRecent("/gone");
+  expect(workspace.error).toBe("Couldn't open gone");
+  expect(workspace.script?.path).toBe("Ch2.txt");
+  expect(workspace.opening).toBe(false);
+  await workspace.forgetRecent("/gone");
+  expect(recentPaths()).toEqual(["/town"]);
+});
+
+test.each([
+  ["save", false],
+  ["discard", false],
+  ["cancel", true],
+] as const)("closing the project with changes, answering %s", async (choice, stays) => {
+  type("# Edited\n");
+  answer = choice;
+  await workspace.closeFolder();
+  expect(workspace.folder !== null).toBe(stays);
+  expect(workspace.dirty).toBe(stays);
+});
+
+test("the window can close while a folder is still opening", async () => {
+  let finish!: () => void;
+  slowOpen = new Promise((resolve) => (finish = resolve));
+  const opened = workspace.openRecent("/town");
+  expect(await workspace.canClose()).toBe(true);
+  finish();
+  await opened;
 });
