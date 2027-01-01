@@ -36,7 +36,11 @@
     const listeners = [
       listen<string>("menu", (event) => run(event.payload)),
       getCurrentWindow().onCloseRequested(async (event) => {
-        if (!(await workspace.canClose())) event.preventDefault();
+        // Quit from the Dock or by logging out, the app may be behind others, and the prompt with it.
+        if (workspace.dirty) await getCurrentWindow().setFocus();
+        if (await workspace.canClose()) return;
+        event.preventDefault();
+        await tauriBackend.stayOpen();
       }),
     ];
     return () => listeners.forEach(async (stop) => (await stop)());

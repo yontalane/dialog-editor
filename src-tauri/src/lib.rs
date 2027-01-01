@@ -1,4 +1,7 @@
+mod backups;
 mod menu;
+#[cfg(target_os = "macos")]
+mod quit;
 mod scripts;
 mod settings;
 
@@ -136,8 +139,22 @@ fn read_script(open: State<'_, OpenFolder>, script: &str) -> Result<String, Stri
 }
 
 #[tauri::command(async)]
-fn write_script(open: State<'_, OpenFolder>, script: &str, text: &str) -> Result<(), String> {
-    scripts::write(&open.get()?, script, text)
+fn write_script(
+    app: AppHandle,
+    open: State<'_, OpenFolder>,
+    script: &str,
+    text: &str,
+) -> Result<(), String> {
+    let data = app.path().app_local_data_dir().map_err(|e| e.to_string())?;
+    scripts::write(&open.get()?, &data.join("backups"), script, text)
+}
+
+/// The user chose to keep the window open. On a Mac, the system may have been
+/// waiting for it to close so the app could quit.
+#[tauri::command]
+fn stay_open() {
+    #[cfg(target_os = "macos")]
+    quit::answer(false);
 }
 
 pub fn run() {
@@ -150,16 +167,25 @@ pub fn run() {
             let store = settings::Store::load(file);
             app.set_menu(menu::build(app.handle(), store.settings.show_metadata)?)?;
             app.manage(UserSettings(Mutex::new(store)));
+            #[cfg(target_os = "macos")]
+            quit::watch(app.handle());
             Ok(())
         })
         .on_menu_event(menu::chosen)
+        .on_window_event(|_window, _event| {
+            #[cfg(target_os = "macos")]
+            if matches!(_event, tauri::WindowEvent::Destroyed) {
+                quit::answer(true);
+            }
+        })
         .invoke_handler(tauri::generate_handler![
             open_folder,
             open_recent,
             forget_recent,
             preferences,
             read_script,
-            write_script
+            write_script,
+            stay_open
         ])
         .run(tauri::generate_context!())
         .expect("Dialog Writer couldn't start");

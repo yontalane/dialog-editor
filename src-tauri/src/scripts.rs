@@ -5,6 +5,8 @@ use std::fs;
 use std::io;
 use std::path::{Component, Path, PathBuf};
 
+use crate::backups;
+
 /// Whether the folder is a Unity project's root.
 pub fn is_project(root: &Path) -> bool {
     root.join("Assets").is_dir()
@@ -83,8 +85,13 @@ pub fn read(root: &Path, script: &str) -> Result<String, String> {
     })
 }
 
-pub fn write(root: &Path, script: &str, text: &str) -> Result<(), String> {
-    fs::write(locate(root, script)?, text).map_err(|e| format!("Couldn't save {script}: {e}"))
+/// Saves a script, after backing up what it replaces. Without the backup
+/// nothing is written: a full disk could lose both the old text and the new.
+pub fn write(root: &Path, backups: &Path, script: &str, text: &str) -> Result<(), String> {
+    let file = locate(root, script)?;
+    backups::keep(backups, &file)
+        .map_err(|e| format!("Couldn't save {script}, because backing it up failed: {e}"))?;
+    fs::write(file, text).map_err(|e| format!("Couldn't save {script}: {e}"))
 }
 
 /// The file on disk, refusing anything but a `.txt` inside the folder.
@@ -187,12 +194,23 @@ mod tests {
     fn text_survives_a_round_trip_byte_for_byte() {
         let root = folder(&["one/a.txt"]);
         let text = "\u{feff}# Café\r\nMa []: 你好\n\ttail";
-        write(root.path(), "one/a.txt", text).unwrap();
+        write(root.path(), &root.path().join("backups"), "one/a.txt", text).unwrap();
         assert_eq!(
             fs::read(root.path().join("one/a.txt")).unwrap(),
             text.as_bytes()
         );
         assert_eq!(read(root.path(), "one/a.txt").unwrap(), text);
+    }
+
+    #[test]
+    fn nothing_is_saved_without_a_backup() {
+        let root = folder(&["a.txt"]);
+        // A file where the backups' folder should be.
+        let backups = root.path().join("backups");
+        fs::write(&backups, "").unwrap();
+        let error = write(root.path(), &backups, "a.txt", "new").unwrap_err();
+        assert!(error.contains("backing it up"), "{error}");
+        assert_eq!(read(root.path(), "a.txt").unwrap(), "# Start\n");
     }
 
     #[test]
@@ -209,7 +227,7 @@ mod tests {
         let absolute = root.path().join("a.txt");
         for script in ["../a.txt", "../b.md", "c.md", absolute.to_str().unwrap()] {
             assert!(read(&inner, script).is_err(), "{script}");
-            assert!(write(&inner, script, "x").is_err(), "{script}");
+            assert!(write(&inner, root.path(), script, "x").is_err(), "{script}");
         }
         assert_eq!(fs::read_to_string(absolute).unwrap(), "# Start\n");
     }

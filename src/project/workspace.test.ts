@@ -37,6 +37,7 @@ const backend: Backend = {
     files[script] = text;
     duringWrite();
   },
+  stayOpen: async () => {},
   askUnsaved: async () => {
     asked++;
     return answer;

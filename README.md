@@ -11,6 +11,15 @@ It works for any game that uses Dialog, and doesn't need Unity open.
 Planned for macOS and Windows. See the [roadmap](docs/roadmap.md) for
 what each milestone brings.
 
+## Backups
+
+Before each save, the script as it was on disk is copied to the app's own
+folder, outside your project. The newest 50 copies of each script are kept,
+named by date and time, in a folder with the script's own full path:
+
+- **Mac:** `~/Library/Application Support/com.yontalane.dialog-writer/backups/`
+- **Windows:** `%LOCALAPPDATA%\com.yontalane.dialog-writer\backups\`
+
 ## Test builds
 
 Every push is tested and built for both systems. To get a build, open a
