@@ -41,7 +41,7 @@ You can:
 - Press Cmd+Enter for a new line with the same speaker.
 - Count on a backup before every save, and a warning when a file changed on disk.
 
-Work: 3 S, 4 M, 9 L. About 9 to 15 sessions.
+Work: 4 S, 3 M, 9 L. About 9 to 14 sessions.
 
 ## Milestone 3: Panels
 
@@ -119,8 +119,8 @@ Work: 2 S, 4 M, 5 L. About 5 to 10 sessions.
 
 ## In all
 
-- Work: 13 S, 18 M, 42 L.
-- About 42 to 67 sessions, 28 to 44 of them up to Release 1.
+- Work: 14 S, 17 M, 42 L.
+- About 42 to 66 sessions, 28 to 43 of them up to Release 1.
 - Milestone 6 and Milestones 7 and 8 can come in either order, chosen from feedback on Release 1.
 
 ## Not in the plan
