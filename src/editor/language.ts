@@ -1,18 +1,12 @@
 /** What makes CodeMirror know Dialog scripts: the parsed tree, its colors and its checks. */
 import { type Diagnostic, linter } from "@codemirror/lint";
-import { type EditorState, type Extension, RangeSetBuilder, StateField } from "@codemirror/state";
+import { type EditorState, type Extension, RangeSetBuilder } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView, GutterMarker, gutterLineClass } from "@codemirror/view";
 import { check, type ProblemKind } from "../format/checks";
 import { nestingDepths, outline } from "../format/outline";
-import { parse } from "../format/parse";
-import type { Script } from "../format/tree";
+import { metadata, showMetadata } from "./metadata";
+import { scriptField } from "./script";
 import { tokenize } from "./tokens";
-
-/** The editor's text, parsed. Read it with `state.field(scriptField)`. */
-export const scriptField = StateField.define<Script>({
-  create: (state) => parse(state.doc.toString()),
-  update: (script, transaction) => (transaction.docChanged ? parse(transaction.newDoc.toString()) : script),
-});
 
 const SEVERITY: Record<ProblemKind, Diagnostic["severity"]> = {
   droppedLine: "error",
@@ -34,15 +28,21 @@ export function diagnose(state: EditorState, lineEnding: string | null): Diagnos
 
 /** Where a heading comes straight after another node's text, it gets some room above. */
 function needsGap(state: EditorState, number: number): boolean {
-  if (number === 1) return false;
-  const before = state.doc.line(number - 1).text.trim();
+  // `//@` lines don't count: they're usually hidden.
+  let previous = number - 1;
+  while (previous && state.doc.line(previous).text.trimStart().startsWith("//@")) previous--;
+  if (!previous) return false;
+  const before = state.doc.line(previous).text.trim();
   return before !== "" && !before.startsWith("#");
 }
 
 function decorate(state: EditorState): DecorationSet {
   const script = state.field(scriptField);
   const text = state.doc.toString();
-  const depths = nestingDepths(outline(script), text.split("\n"));
+  // Hidden lines don't make a node's bar reach further down.
+  const show = state.field(showMetadata);
+  const shown = text.split("\n").map((line) => (!show && line.trimStart().startsWith("//@") ? "" : line));
+  const depths = nestingDepths(outline(script), shown);
   const levels = new Map(script.nodes.map(({ heading }) => [heading.number, Math.min(heading.level, 3)]));
 
   // A line's decoration, for its heading style and the bars of the nodes it's in.
@@ -84,7 +84,8 @@ function gutterGaps(state: EditorState) {
 export function dialogLanguage(lineEnding: string | null): Extension {
   return [
     scriptField,
-    EditorView.decorations.compute([scriptField], decorate),
+    metadata,
+    EditorView.decorations.compute([scriptField, showMetadata], decorate),
     gutterLineClass.compute([scriptField], gutterGaps),
     linter((view) => diagnose(view.state, lineEnding), { delay: 300 }),
   ];

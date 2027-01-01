@@ -14,6 +14,8 @@
   let editor = $state<Editor>();
   /** The editor's latest state, for what's drawn from it. */
   let editorState = $state.raw<EditorState>();
+  /** Flipped by the View menu's check item, which starts unchecked too. */
+  let showMetadata = $state(false);
 
   const title = $derived(
     [workspace.script && workspace.script.path + (workspace.dirty ? " (edited)" : ""), workspace.folder?.name, "Dialog Writer"]
@@ -25,6 +27,7 @@
   function run(command: string) {
     if (command === "open") workspace.openFolder();
     else if (command === "save") workspace.save();
+    else if (command === "metadata") showMetadata = !showMetadata;
     else if (command === "undo" || command === "redo" || command === "find") editor?.command(command);
   }
 
@@ -67,7 +70,7 @@
       {/if}
     </div>
     {#if workspace.script}
-      <Editor bind:this={editor} {workspace} onstate={(state) => (editorState = state)} />
+      <Editor bind:this={editor} {workspace} metadata={showMetadata} onstate={(state) => (editorState = state)} />
     {:else}
       <p class="hint">Choose a script to edit.</p>
     {/if}

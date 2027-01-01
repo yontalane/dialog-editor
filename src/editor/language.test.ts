@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { diagnose, scriptField } from "./language";
+import { diagnose } from "./language";
+import { scriptField } from "./script";
 import { createEditorState } from "./setup";
 
 test("the checks' results follow the text", () => {

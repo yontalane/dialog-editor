@@ -1,6 +1,8 @@
 //! The menu bar. Items the interface acts on are sent to it as `menu` events.
 
-use tauri::menu::{AboutMetadata, Menu, MenuBuilder, MenuEvent, MenuItem, SubmenuBuilder};
+use tauri::menu::{
+    AboutMetadata, CheckMenuItem, Menu, MenuBuilder, MenuEvent, MenuItem, SubmenuBuilder,
+};
 use tauri::{AppHandle, Emitter, Manager, Runtime};
 
 pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
@@ -44,6 +46,11 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         .separator()
         .item(&item("find", "Find…", edit_keys("CmdOrCtrl+F"))?);
 
+    // It checks and unchecks itself, and the interface follows along.
+    let metadata =
+        CheckMenuItem::with_id(app, "metadata", "Show //@ Lines", true, false, None::<&str>)?;
+    let view = SubmenuBuilder::new(app, "View").item(&metadata);
+
     let mut menu = MenuBuilder::new(app);
     if cfg!(target_os = "macos") {
         let app_menu = SubmenuBuilder::new(app, "Dialog Writer")
@@ -59,7 +66,8 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         menu = menu
             .item(&app_menu.build()?)
             .item(&file.build()?)
-            .item(&edit.build()?);
+            .item(&edit.build()?)
+            .item(&view.build()?);
         menu = menu.item(
             &SubmenuBuilder::new(app, "Window")
                 .minimize()
@@ -68,7 +76,10 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
                 .build()?,
         );
     } else {
-        menu = menu.item(&file.build()?).item(&edit.build()?);
+        menu = menu
+            .item(&file.build()?)
+            .item(&edit.build()?)
+            .item(&view.build()?);
         menu = menu.item(
             &SubmenuBuilder::new(app, "Help")
                 .about(Some(about))

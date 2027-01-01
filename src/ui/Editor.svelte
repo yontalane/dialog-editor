@@ -3,9 +3,16 @@
   import { openSearchPanel } from "@codemirror/search";
   import type { EditorState } from "@codemirror/state";
   import { EditorView } from "@codemirror/view";
+  import { setShowMetadata, showMetadata } from "../editor/metadata";
   import type { Workspace } from "../project/workspace.svelte";
 
-  let { workspace, onstate }: { workspace: Workspace; onstate: (state: EditorState) => void } = $props();
+  interface Props {
+    workspace: Workspace;
+    /** Whether the `//@` lines are shown, in every script. */
+    metadata: boolean;
+    onstate: (state: EditorState) => void;
+  }
+  let { workspace, metadata, onstate }: Props = $props();
   let view: EditorView | undefined;
 
   function mountEditor(parent: HTMLElement) {
@@ -26,6 +33,12 @@
     onstate(view.state);
     view.scrollDOM.scrollTop = 0;
     view.focus();
+  });
+
+  // After the effect above, so that a newly opened script gets the setting too.
+  $effect(() => {
+    if (!workspace.script || !view || view.state.field(showMetadata) === metadata) return;
+    view.dispatch({ effects: setShowMetadata.of(metadata) });
   });
 
   /** Puts the cursor at a position and scrolls it to the top. */

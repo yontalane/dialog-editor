@@ -12,6 +12,7 @@ import {
 } from "@codemirror/view";
 import type { TextFormat } from "../project/textFormat";
 import { dialogLanguage } from "./language";
+import { startOutsideMetadata } from "./metadata";
 
 const theme = EditorView.theme({
   "&": { height: "100%", color: "var(--text)", backgroundColor: "var(--background)" },
@@ -110,8 +111,9 @@ const keepCarriageReturns: Extension = [
 /** `lineEnding` is the file's own, or `null` if it mixes them. */
 export function createEditorState(text: string, lineEnding: TextFormat["lineEnding"]): EditorState {
   const shared = [extensions, dialogLanguage(lineEnding)];
-  return EditorState.create({
+  const state = EditorState.create({
     doc: text,
     extensions: lineEnding === null ? [shared, keepCarriageReturns] : shared,
   });
+  return startOutsideMetadata(state);
 }

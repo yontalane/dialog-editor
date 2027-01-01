@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { EditorState } from "@codemirror/state";
-  import { scriptField } from "../editor/language";
+  import { scriptField } from "../editor/script";
   import { outline, type OutlineItem } from "../format/outline";
 
   let { editorState, jump }: { editorState: EditorState; jump: (position: number) => void } = $props();
