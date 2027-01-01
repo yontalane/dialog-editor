@@ -37,8 +37,6 @@
   nav {
     overflow-y: auto;
     padding: 12px 8px;
-    background: var(--sidebar);
-    border-right: 1px solid var(--border);
   }
   h1,
   h2,

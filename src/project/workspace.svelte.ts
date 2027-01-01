@@ -49,7 +49,7 @@ export class Workspace {
     return this.#run(async () => {
       if (path === this.script?.path || !(await this.#settleChanges())) return;
       const { text, format } = decode(await this.#backend.readScript(path));
-      const initialState = createEditorState(text, format.lineEnding === null);
+      const initialState = createEditorState(text, format.lineEnding);
       this.#text = this.#savedText = initialState.doc;
       this.script = { path, format, initialState };
       this.dirty = false;

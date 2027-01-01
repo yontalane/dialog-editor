@@ -1,10 +1,11 @@
 <script lang="ts">
   import { redo, undo } from "@codemirror/commands";
   import { openSearchPanel } from "@codemirror/search";
+  import type { EditorState } from "@codemirror/state";
   import { EditorView } from "@codemirror/view";
   import type { Workspace } from "../project/workspace.svelte";
 
-  let { workspace }: { workspace: Workspace } = $props();
+  let { workspace, onstate }: { workspace: Workspace; onstate: (state: EditorState) => void } = $props();
   let view: EditorView | undefined;
 
   function mountEditor(parent: HTMLElement) {
@@ -13,6 +14,7 @@
       dispatchTransactions(transactions, view) {
         view.update(transactions);
         if (transactions.some((transaction) => transaction.docChanged)) workspace.edited(view.state.doc);
+        onstate(view.state);
       },
     });
     return () => view?.destroy();
@@ -21,9 +23,20 @@
   $effect(() => {
     if (!workspace.script || !view) return;
     view.setState(workspace.script.initialState);
+    onstate(view.state);
     view.scrollDOM.scrollTop = 0;
     view.focus();
   });
+
+  /** Puts the cursor at a position and scrolls it to the top. */
+  export function jump(position: number) {
+    if (!view) return;
+    view.dispatch({
+      selection: { anchor: position },
+      effects: EditorView.scrollIntoView(position, { y: "start" }),
+    });
+    view.focus();
+  }
 
   /** Runs an Edit menu command, in the find box if that's where the cursor is. */
   export function command(name: "undo" | "redo" | "find") {

@@ -1,15 +1,19 @@
 <script lang="ts">
+  import type { EditorState } from "@codemirror/state";
   import { listen } from "@tauri-apps/api/event";
   import { getCurrentWindow } from "@tauri-apps/api/window";
   import { onMount } from "svelte";
   import { tauriBackend } from "../project/backend";
   import { Workspace } from "../project/workspace.svelte";
   import Editor from "./Editor.svelte";
+  import Outline from "./Outline.svelte";
   import Sidebar from "./Sidebar.svelte";
 
   const workspace = new Workspace(tauriBackend);
   const isMac = navigator.platform.startsWith("Mac");
   let editor = $state<Editor>();
+  /** The editor's latest state, for what's drawn from it. */
+  let editorState = $state.raw<EditorState>();
 
   const title = $derived(
     [workspace.script && workspace.script.path + (workspace.dirty ? " (edited)" : ""), workspace.folder?.name, "Dialog Writer"]
@@ -56,9 +60,14 @@
 
 {#if workspace.folder}
   <main>
-    <Sidebar {workspace} />
+    <div class="sidebar">
+      <Sidebar {workspace} />
+      {#if workspace.script && editorState}
+        <Outline {editorState} jump={(position) => editor?.jump(position)} />
+      {/if}
+    </div>
     {#if workspace.script}
-      <Editor bind:this={editor} {workspace} />
+      <Editor bind:this={editor} {workspace} onstate={(state) => (editorState = state)} />
     {:else}
       <p class="hint">Choose a script to edit.</p>
     {/if}
@@ -77,6 +86,13 @@
     min-height: 0;
     display: grid;
     grid-template: minmax(0, 1fr) / 240px minmax(0, 1fr);
+  }
+  .sidebar {
+    min-height: 0;
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
   }
   .start {
     flex: 1;
