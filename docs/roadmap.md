@@ -79,7 +79,7 @@ You can:
 - Choose light or dark, the fonts and the colors.
 - Follow a user guide.
 
-Work: 2 S, 4 L. About 4 to 5 sessions.
+Work: 2 S, 1 M, 4 L. About 4 to 6 sessions.
 
 ## Milestone 6: Play mode
 
@@ -119,8 +119,8 @@ Work: 2 S, 4 M, 5 L. About 5 to 10 sessions.
 
 ## In all
 
-- Work: 14 S, 17 M, 42 L.
-- About 42 to 66 sessions, 28 to 43 of them up to Release 1.
+- Work: 14 S, 18 M, 42 L.
+- About 42 to 67 sessions, 28 to 44 of them up to Release 1.
 - Milestone 6 and Milestones 7 and 8 can come in either order, chosen from feedback on Release 1.
 
 ## Not in the plan
