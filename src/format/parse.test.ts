@@ -1,12 +1,7 @@
 import { expect, test } from "vitest";
+import { corpus } from "./corpus";
 import { parse } from "./parse";
 import type { DroppedLine, Line, Piece, Range, Script } from "./tree";
-
-const scripts = import.meta.glob<string>("../../corpus/scripts/*.txt", { query: "?raw", import: "default", eager: true });
-const corpus = Object.entries(scripts).map(([path, text]): [string, string] => [
-  path.split("/").at(-1)!,
-  text.replace(/^\uFEFF/, ""),
-]);
 
 function isRange(value: unknown): value is Range {
   return typeof value === "object" && value !== null && "from" in value;
@@ -51,10 +46,10 @@ function values(line: Line): unknown {
 }
 
 test("there are corpus scripts to check", () => {
-  expect(corpus.length).toBeGreaterThan(20);
+  expect(corpus.size).toBeGreaterThan(20);
 });
 
-test.each(corpus)("%s: each value is the text at its position", (_, source) => {
+test.each([...corpus])("%s: each value is the text at its position", (_, source) => {
   const { lines, joins } = parse(source);
   for (const line of lines) {
     for (const [field, range] of rangesIn(line)) {
@@ -78,7 +73,7 @@ test.each(corpus)("%s: each value is the text at its position", (_, source) => {
   }
 });
 
-test.each(corpus)("%s: lines and nodes cover the script in order", (_, source) => {
+test.each([...corpus])("%s: lines and nodes cover the script in order", (_, source) => {
   const { lines, nodes, joins }: Script = parse(source);
   let end = 0;
   for (const line of lines) {
