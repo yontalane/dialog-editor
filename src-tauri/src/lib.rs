@@ -1,3 +1,4 @@
+mod assets;
 mod backups;
 mod data;
 mod menu;
@@ -228,6 +229,27 @@ fn read_package_data(
     Ok(packages::read(&found))
 }
 
+/// The open folder's pictures and sounds as they are now.
+#[tauri::command(async)]
+fn list_assets(open: State<'_, OpenFolder>) -> Result<assets::Files, String> {
+    Ok(assets::list(&open.get()?))
+}
+
+/// How Unity imports each of these images, in the same order.
+#[tauri::command(async)]
+fn read_imports(
+    open: State<'_, OpenFolder>,
+    images: Vec<String>,
+) -> Result<Vec<Option<assets::Import>>, String> {
+    Ok(assets::imports(&open.get()?, &images))
+}
+
+/// A picture's or sound's contents, sent as bytes rather than JSON.
+#[tauri::command(async)]
+fn read_asset(open: State<'_, OpenFolder>, asset: &str) -> Result<tauri::ipc::Response, String> {
+    assets::read(&open.get()?, asset).map(tauri::ipc::Response::new)
+}
+
 /// The user chose to keep the window open. On a Mac, the system may have been
 /// waiting for it to close so the app could quit.
 #[tauri::command]
@@ -270,6 +292,9 @@ pub fn run() {
             read_data,
             write_data,
             read_package_data,
+            list_assets,
+            read_imports,
+            read_asset,
             stay_open
         ])
         .run(tauri::generate_context!())

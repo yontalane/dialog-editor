@@ -64,6 +64,38 @@ export function serializeData({ json, format, indent, finalNewline }: ProjectDat
   return encode(JSON.stringify(json, null, indent) + (finalNewline ? "\n" : ""), format);
 }
 
+/** Where one kind of asset is, as the `assets` section has it. */
+export interface AssetSource {
+  /** Empty if it lists none. */
+  folders: string[];
+  /** What the files' names have to match, with `*` and `?`, or `null` for any name. */
+  pattern: string | null;
+}
+
+export interface AssetSources {
+  portraits: AssetSource;
+  sounds: AssetSource;
+  groups: Map<string, AssetSource>;
+}
+
+/** The `assets` section. */
+export function assetSources(data: ProjectData | null): AssetSources {
+  const source = (value: unknown): AssetSource => {
+    const { folders, pattern } = isObject(value) ? value : ({} as Json);
+    return {
+      folders: Array.isArray(folders) ? folders.filter((folder) => typeof folder === "string") : [],
+      pattern: typeof pattern === "string" ? pattern : null,
+    };
+  };
+  const assets = isObject(data?.json.assets) ? data.json.assets : {};
+  const groups = isObject(assets.groups) ? Object.entries(assets.groups) : [];
+  return {
+    portraits: source(assets.portraits),
+    sounds: source(assets.sounds),
+    groups: new Map(groups.map(([name, value]) => [name, source(value)])),
+  };
+}
+
 /** The characters, which are a list with a `name` on each. One without a name is left out. */
 export function characters(data: ProjectData): Entry[] {
   const list = data.json.characters;

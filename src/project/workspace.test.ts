@@ -1,6 +1,6 @@
 import { Text } from "@codemirror/state";
 import { beforeEach, expect, test } from "vitest";
-import type { Backend, ConflictChoice, PackageFile, UnsavedChoice } from "./backend";
+import type { AssetFiles, Backend, ConflictChoice, PackageFile, UnsavedChoice } from "./backend";
 import { Workspace } from "./workspace.svelte";
 
 let files: Record<string, string>;
@@ -17,6 +17,7 @@ let slowOpen: Promise<void> | undefined;
 let data: string | null;
 let beforeDataWrite: () => void;
 let packageFiles: PackageFile[];
+let assetFiles: AssetFiles;
 
 const folder = () => ({ name: "town", isProject: false, scripts: Object.keys(files) });
 
@@ -60,6 +61,9 @@ const backend: Backend = {
     return true;
   },
   readPackageData: async () => packageFiles,
+  listAssets: async () => assetFiles,
+  readImports: async (images) => images.map(() => null),
+  readAsset: async () => new ArrayBuffer(),
   stayOpen: async () => {},
   askUnsaved: async () => {
     asked++;
@@ -86,6 +90,7 @@ beforeEach(async () => {
   slowOpen = undefined;
   data = null;
   packageFiles = [];
+  assetFiles = { images: [], sounds: [] };
   beforeDataWrite = () => {};
   workspace = new Workspace(backend);
   await workspace.openFolder();
@@ -454,4 +459,19 @@ test("packages' entries are read under the project's, and a broken file is repor
 
   await workspace.closeFolder();
   expect(workspace.packages).toEqual([]);
+});
+
+test("the assets follow the disk and dialog_data.json, and go with the folder", async () => {
+  assetFiles = { images: ["Resources/mira.png", "Art/park.png"], sounds: [] };
+  await workspace.folderChanged();
+  await workspace.indexed();
+  expect(workspace.assets.portraits.list.map(({ name }) => name)).toEqual(["mira"]);
+
+  data = '{"assets": {"portraits": {"folders": ["Art"]}}}';
+  await workspace.folderChanged();
+  await workspace.indexed();
+  expect(workspace.assets.portraits.list.map(({ name }) => name)).toEqual(["park"]);
+
+  await workspace.closeFolder();
+  expect(workspace.assets.portraits.list).toEqual([]);
 });

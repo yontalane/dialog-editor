@@ -1,5 +1,6 @@
 //! Notices when something else, such as Unity, git or another editor, changes
-//! the scripts in the open folder, its `dialog_data.json`, or its packages.
+//! the scripts, pictures and sounds in the open folder, its `dialog_data.json`,
+//! or its packages.
 
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Sender};
@@ -8,7 +9,7 @@ use std::time::Duration;
 
 use notify::{Event, EventKind, RecommendedWatcher, RecursiveMode, Watcher};
 
-use crate::{data, packages, scripts};
+use crate::{assets, data, packages, scripts};
 
 /// Files that say which packages a project uses, or what they declare.
 const PACKAGE_FILES: [&str; 4] = [
@@ -66,8 +67,8 @@ impl Watch {
     }
 }
 
-/// Calls `changed` after scripts, `dialog_data.json` or a project's packages may
-/// have been added, changed, moved or deleted, until the watch is dropped. The
+/// Calls `changed` after scripts, assets, `dialog_data.json` or a project's packages
+/// may have been added, changed, moved or deleted, until the watch is dropped. The
 /// app's own saves count too.
 pub fn start(root: &Path, changed: impl Fn() + Send + 'static) -> notify::Result<Watch> {
     // Events carry real paths, so the root has to be one to compare them with.
@@ -109,9 +110,9 @@ fn report(root: PathBuf, sender: Sender<()>) -> impl Fn(notify::Result<Event>) +
     }
 }
 
-/// Whether an event could be about a script, `dialog_data.json` or a package. A
-/// moved or deleted folder is reported without what's in it, and can't be told
-/// from a deleted file.
+/// Whether an event could be about a script, a picture, a sound,
+/// `dialog_data.json` or a package. A moved or deleted folder is reported
+/// without what's in it, and can't be told from a deleted file.
 fn matters(root: &Path, project: bool, event: &Event) -> bool {
     if matches!(event.kind, EventKind::Access(_)) {
         return false;
@@ -124,12 +125,22 @@ fn matters(root: &Path, project: bool, event: &Event) -> bool {
                 path.file_name()
                     .is_some_and(|name| PACKAGE_FILES.iter().any(|file| name == *file))
             } else {
-                scripts::is_text(path) || path.ends_with(data::NAME)
+                scripts::is_text(path) || path.ends_with(data::NAME) || is_asset(path)
             };
             // Above the folder, a name can't make what's in it ignored.
             let named = inside.or_else(|| path.file_name().map(Path::new));
             !named.is_some_and(scripts::is_skipped) && (wanted || !path.is_file())
         })
+}
+
+/// Whether it's a picture, a sound, or a picture's `.meta`, which has its slices.
+fn is_asset(path: &Path) -> bool {
+    let is_meta = path
+        .extension()
+        .is_some_and(|extension| extension == "meta");
+    assets::is_sound(path)
+        || assets::is_image(path)
+        || (is_meta && assets::is_image(&path.with_extension("")))
 }
 
 #[cfg(test)]
@@ -234,15 +245,30 @@ mod tests {
     }
 
     #[test]
-    fn what_is_not_a_script_goes_unreported() {
+    fn reports_pictures_their_metas_and_sounds() {
+        let root = tempfile::tempdir().unwrap();
+        fs::create_dir(root.path().join("Assets")).unwrap();
+        let (_watcher, changes) = watched(root.path());
+        for file in ["Assets/a.png", "Assets/a.png.meta", "Assets/b.ogg"] {
+            fs::write(root.path().join(file), "x").unwrap();
+            changes
+                .recv_timeout(SOON)
+                .unwrap_or_else(|_| panic!("{file}"));
+            while changes.recv_timeout(A_WHILE).is_ok() {}
+        }
+    }
+
+    #[test]
+    fn what_is_not_used_goes_unreported() {
         let root = tempfile::tempdir().unwrap();
         for folder in ["Assets/Samples~", "Assets/.hidden", "Library"] {
             fs::create_dir_all(root.path().join(folder)).unwrap();
         }
         let (_watcher, changes) = watched(root.path());
         for file in [
-            "Assets/a.png",
+            "Assets/a.cs",
             "Assets/a.txt.meta",
+            "Assets/b.ogg.meta",
             "Assets/Samples~/a.txt",
             "Assets/.hidden/a.txt",
             "Library/a.txt",

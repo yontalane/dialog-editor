@@ -37,6 +37,30 @@ export interface PackageFile {
   text: string;
 }
 
+/** The open folder's pictures and sounds, each in order of path. */
+export interface AssetFiles {
+  images: string[];
+  sounds: string[];
+}
+
+/** A part of an image, in pixels. */
+export interface Slice {
+  name: string;
+  x: number;
+  /** As in Unity, from the image's bottom edge up to the slice's. */
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** How Unity imports an image. */
+export interface ImageImport {
+  /** False for an ordinary texture, or an image with no slices that's set to have some. */
+  isSprite: boolean;
+  /** Empty for an image that's one sprite. */
+  slices: Slice[];
+}
+
 export type UnsavedChoice = "save" | "discard" | "cancel";
 export type ConflictChoice = "overwrite" | "reload" | "cancel";
 
@@ -66,6 +90,11 @@ export interface Backend {
   writeData(text: string, expected: string | null): Promise<boolean>;
   /** The files the project's packages ship, in the manifest's order. They're never written. */
   readPackageData(): Promise<PackageFile[]>;
+  listAssets(): Promise<AssetFiles>;
+  /** How Unity imports each of these, in the same order. `null` for one it hasn't imported. */
+  readImports(images: string[]): Promise<(ImageImport | null)[]>;
+  /** A picture's or sound's contents. */
+  readAsset(path: string): Promise<ArrayBuffer>;
   askUnsaved(script: string): Promise<UnsavedChoice>;
   /** Asks what to do about a save that would replace someone else's changes. */
   askConflict(script: string): Promise<ConflictChoice>;
@@ -85,6 +114,9 @@ export const tauriBackend: Backend = {
   readData: () => invoke("read_data"),
   writeData: (text, expected) => invoke("write_data", { text, expected }),
   readPackageData: () => invoke("read_package_data"),
+  listAssets: () => invoke("list_assets"),
+  readImports: (images) => invoke("read_imports", { images }),
+  readAsset: (asset) => invoke("read_asset", { asset }),
   stayOpen: () => invoke("stay_open"),
   async askUnsaved(script) {
     const buttons = { yes: "Save", no: "Don’t Save", cancel: "Cancel" };

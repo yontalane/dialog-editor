@@ -1,5 +1,6 @@
 import { type EditorState, Text } from "@codemirror/state";
 import { createEditorState } from "../editor/setup";
+import { type Assets, findAssets, NO_ASSETS } from "./assets";
 import type { Backend, Folder, Recent } from "./backend";
 import { type Indexes, ProjectIndex } from "./indexes";
 import { emptyData, type Json, type PackageData, parseData, type ProjectData, serializeData } from "./projectData";
@@ -34,6 +35,8 @@ export class Workspace {
   data = $state.raw<ProjectData | null>(null);
   /** The files the project's packages ship, in the manifest's order. */
   packages = $state.raw<PackageData[]>([]);
+  /** The portraits, sounds and asset groups that scripts can name. */
+  assets = $state.raw<Assets>(NO_ASSETS);
   /** Goes up whenever {@link indexes} may give something new. */
   indexRevision = $state(0);
   /** True while a recent folder is being read, which can wait on a system prompt. */
@@ -216,6 +219,7 @@ export class Workspace {
     this.#clearScript();
     this.data = null;
     this.packages = [];
+    this.assets = NO_ASSETS;
     this.#index = new ProjectIndex();
     this.indexRevision++;
   }
@@ -230,8 +234,9 @@ export class Workspace {
   }
 
   /**
-   * Reads every script and `dialog_data.json` file again. It runs behind whatever
-   * else is going on, so a large project doesn't hold anything up.
+   * Reads every script and `dialog_data.json` file again, and finds the assets.
+   * It runs behind whatever else is going on, so a large project doesn't hold
+   * anything up.
    */
   #refreshIndex() {
     const index = this.#index;
@@ -268,6 +273,13 @@ export class Workspace {
       } catch (error) {
         problems.push(String(error));
       }
+      let assets = NO_ASSETS;
+      try {
+        const files = await this.#backend.listAssets();
+        assets = await findAssets(files, data, (images) => this.#backend.readImports(images));
+      } catch (error) {
+        problems.push(String(error));
+      }
       if (index !== this.#index) return;
       index.keep(scripts.filter((_, i) => texts[i] !== null));
       scripts.forEach((path, i) => {
@@ -276,6 +288,7 @@ export class Workspace {
       });
       this.data = data;
       this.packages = packages;
+      this.assets = assets;
       if (problems.length) this.error = problems.join(" ");
       this.indexRevision++;
     });

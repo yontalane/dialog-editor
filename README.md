@@ -21,6 +21,25 @@ under `Assets/`:
 { "scripts": { "folders": ["Assets/Dialog"] } }
 ```
 
+## Which pictures and sounds it knows
+
+The ones in the project's `Resources` folders, where Dialog looks for portraits and sounds. If your game finds them some other way, list their folders in `dialog_data.json`:
+
+```json
+{
+  "assets": {
+    "portraits": { "folders": ["Assets/Art/Portraits"] },
+    "sounds": { "folders": ["Resources/Voices", "Assets/Audio"] },
+    "groups": { "Scenes": { "folders": ["Resources/Places"], "pattern": "Scene*" } }
+  }
+}
+```
+
+- **A folder starting with `Resources`** means that folder in every `Resources` folder. Its files go by the names Unity loads them by, such as `Voices/hello`.
+- **Any other folder** is a path from the project's root. Its files go by their path inside it, without the extension: `Assets/Art/Portraits/Mira/happy.png` is `Mira/happy`.
+- **A sliced image** goes by its slices' names, or in a `Resources` folder by the file's own name.
+- **A group** is a set of pictures and sounds of your own. `pattern` is optional, and can be used for portraits and sounds too: `*` stands for any text and `?` for one character.
+
 ## Entries from packages
 
 A Unity package whose code answers Dialog calls can ship a `dialog_data.json` of its own, best at the package's root, to describe its functions, variables, keywords and characters. The app reads it from every package the project uses and never writes to it. An entry of the same name in your project's file replaces it.
