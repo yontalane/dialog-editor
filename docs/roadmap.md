@@ -39,9 +39,10 @@ You can:
 - See unknown portraits, sounds and speakers flagged, and names used only once.
 - Insert longer forms from snippets, pressing Tab to move between their blanks.
 - Press Cmd+Enter for a new line with the same speaker.
+- Show a script's file in Finder or Explorer.
 - Count on a backup before every save, and a warning when a file changed on disk.
 
-Work: 4 S, 3 M, 9 L. About 9 to 14 sessions.
+Work: 5 S, 3 M, 9 L. About 9 to 15 sessions.
 
 ## Milestone 3: Panels
 
@@ -119,8 +120,8 @@ Work: 2 S, 4 M, 5 L. About 5 to 10 sessions.
 
 ## In all
 
-- Work: 14 S, 18 M, 42 L.
-- About 42 to 67 sessions, 28 to 44 of them up to Release 1.
+- Work: 15 S, 18 M, 42 L.
+- About 42 to 68 sessions, 28 to 45 of them up to Release 1.
 - Milestone 6 and Milestones 7 and 8 can come in either order, chosen from feedback on Release 1.
 
 ## Not in the plan
