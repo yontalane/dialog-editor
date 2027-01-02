@@ -1,6 +1,8 @@
 import { type EditorState, Text } from "@codemirror/state";
 import { createEditorState } from "../editor/setup";
 import type { Backend, Folder, Recent } from "./backend";
+import { type Indexes, ProjectIndex } from "./indexes";
+import { emptyData, type Json, parseData, type ProjectData, serializeData } from "./projectData";
 import { decode, encode, type TextFormat } from "./textFormat";
 
 /** A script as it was when opened. A new object each time one is opened. */
@@ -28,6 +30,10 @@ export class Workspace {
   recents = $state.raw<Recent[]>([]);
   /** Whether the `//@` lines are shown, as the View menu has it. */
   showMetadata = $state(false);
+  /** The project's `dialog_data.json`, or `null` if it has none or it can't be read. */
+  data = $state.raw<ProjectData | null>(null);
+  /** Goes up whenever {@link indexes} may give something new. */
+  indexRevision = $state(0);
   /** True while a recent folder is being read, which can wait on a system prompt. */
   opening = $state(false);
 
@@ -42,6 +48,8 @@ export class Workspace {
   #busy = false;
   #stale = false;
   #checking = false;
+  #index = new ProjectIndex();
+  #indexing = Promise.resolve();
 
   constructor(backend: Backend) {
     this.#backend = backend;
@@ -51,6 +59,46 @@ export class Workspace {
   edited(text: Text) {
     this.#text = text;
     this.dirty = !text.eq(this.#savedText!);
+    this.indexRevision++;
+  }
+
+  /**
+   * Where everything is used across the project, with the open script as the
+   * editor has it. What reads this should also read {@link indexRevision}.
+   */
+  indexes(): Indexes {
+    const open = this.script && { path: this.script.path, text: this.#text!.toString() };
+    return this.#index.build(this.data, open);
+  }
+
+  /** Resolves once the indexes have taken in everything asked of them so far. */
+  indexed(): Promise<void> {
+    return this.#indexing;
+  }
+
+  /**
+   * Changes `dialog_data.json`, making it if there's none. `change` edits the
+   * JSON as it is on disk at that moment, so it may run more than once.
+   */
+  updateData(change: (json: Json) => void): Promise<void> {
+    return this.#queue(async () => {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const file = await this.#backend.readData();
+        let data: ProjectData;
+        try {
+          data = file ? parseData(file.text) : emptyData();
+        } catch (error) {
+          throw `Couldn't save ${file!.path}, which has a mistake in it: ${(error as Error).message}`;
+        }
+        change(data.json);
+        if (await this.#backend.writeData(serializeData(data), file?.text ?? null)) {
+          this.data = data;
+          this.indexRevision++;
+          return;
+        }
+      }
+      throw "Couldn't save dialog_data.json: something else keeps changing it.";
+    });
   }
 
   /** Reads what's remembered for this user. Call once, at the start. */
@@ -135,6 +183,7 @@ export class Workspace {
     while (this.#stale && !this.#busy && this.folder) {
       this.#stale = false;
       try {
+        this.#refreshIndex();
         await this.#checkDisk();
       } catch (error) {
         this.error = String(error);
@@ -156,12 +205,16 @@ export class Workspace {
 
   async #show(folder: Folder) {
     this.#reset({ ...folder, scripts: inReadingOrder(folder.scripts) });
+    this.#refreshIndex();
     this.recents = (await this.#backend.preferences()).recents;
   }
 
   #reset(folder: Folder | null) {
     this.folder = folder;
     this.#clearScript();
+    this.data = null;
+    this.#index = new ProjectIndex();
+    this.indexRevision++;
   }
 
   #clearScript() {
@@ -170,6 +223,54 @@ export class Workspace {
     this.#format = this.#onDisk = null;
     this.dirty = false;
     this.#settled();
+    this.indexRevision++;
+  }
+
+  /**
+   * Reads every script and `dialog_data.json` again. It runs behind whatever
+   * else is going on, so a large project doesn't hold anything up.
+   */
+  #refreshIndex() {
+    const index = this.#index;
+    this.#queue(async () => {
+      // A folder closed or replaced meanwhile has an index of its own.
+      if (index !== this.#index) return;
+      const scripts = await this.#backend.listScripts();
+      const texts = await Promise.all(
+        // One that can't be read is left out. Opening it says why.
+        scripts.map((path) => this.#backend.rereadScript(path).catch(() => null)),
+      );
+      let data: ProjectData | null = null;
+      let problem: string | null = null;
+      try {
+        const file = await this.#backend.readData();
+        try {
+          if (file) data = parseData(file.text);
+        } catch (error) {
+          problem = `${file!.path} has a mistake in it, so it's being ignored: ${(error as Error).message}`;
+        }
+      } catch (error) {
+        problem = String(error);
+      }
+      if (index !== this.#index) return;
+      index.keep(scripts.filter((_, i) => texts[i] !== null));
+      scripts.forEach((path, i) => {
+        const contents = texts[i];
+        if (contents !== null) index.set(path, decode(contents).text);
+      });
+      this.data = data;
+      if (problem) this.error = problem;
+      this.indexRevision++;
+    });
+  }
+
+  /** Runs reads and writes of the project's files one after another. */
+  #queue(action: () => Promise<void>): Promise<void> {
+    const done = this.#indexing.then(action);
+    this.#indexing = done.catch((error) => {
+      this.error = String(error);
+    });
+    return this.#indexing;
   }
 
   #open(path: string, contents: string) {
@@ -254,6 +355,8 @@ export class Workspace {
     }
     this.#onDisk = contents;
     this.#savedText = text;
+    // Without waiting for the watcher, in case the script is closed first.
+    this.#index.set(path, text.toString());
     this.#settled();
     this.edited(this.#text!);
   }

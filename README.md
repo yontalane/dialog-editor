@@ -11,6 +11,16 @@ It works for any game that uses Dialog, and doesn't need Unity open.
 Planned for macOS and Windows. See the [roadmap](docs/roadmap.md) for
 what each milestone brings.
 
+## Which files are scripts
+
+In a Unity project, every `.txt` file under `Assets/` with at least one `#`
+heading. To narrow that, list the folders in a `dialog_data.json` anywhere
+under `Assets/`:
+
+```json
+{ "scripts": { "folders": ["Assets/Dialog"] } }
+```
+
 ## Backups
 
 Before each save, the script as it was on disk is copied to the app's own

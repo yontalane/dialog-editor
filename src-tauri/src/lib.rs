@@ -1,4 +1,5 @@
 mod backups;
+mod data;
 mod menu;
 #[cfg(target_os = "macos")]
 mod quit;
@@ -188,6 +189,25 @@ fn write_script(
     scripts::write(&open.get()?, &data.join("backups"), script, text, expected)
 }
 
+/// The project's `dialog_data.json`, or `None` if it has none.
+#[tauri::command(async)]
+fn read_data(open: State<'_, OpenFolder>) -> Result<Option<data::DataFile>, String> {
+    data::read(&open.get()?)
+}
+
+/// Saves `dialog_data.json`, unless it no longer holds what's `expected`
+/// (`None` if there was none): then it's left alone and the result is false.
+#[tauri::command(async)]
+fn write_data(
+    app: AppHandle,
+    open: State<'_, OpenFolder>,
+    text: &str,
+    expected: Option<&str>,
+) -> Result<bool, String> {
+    let local = app.path().app_local_data_dir().map_err(|e| e.to_string())?;
+    data::write(&open.get()?, &local.join("backups"), text, expected)
+}
+
 /// The user chose to keep the window open. On a Mac, the system may have been
 /// waiting for it to close so the app could quit.
 #[tauri::command]
@@ -227,6 +247,8 @@ pub fn run() {
             read_script,
             reread_script,
             write_script,
+            read_data,
+            write_data,
             stay_open
         ])
         .run(tauri::generate_context!())

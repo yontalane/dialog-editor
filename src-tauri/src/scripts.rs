@@ -5,21 +5,27 @@ use std::fs;
 use std::io;
 use std::path::{Component, Path, PathBuf};
 
-use crate::backups;
+use crate::{backups, data};
 
 /// Whether the folder is a Unity project's root.
 pub fn is_project(root: &Path) -> bool {
     root.join("Assets").is_dir()
 }
 
-/// The scripts: every `.txt` file with at least one heading, under a Unity
-/// project's `Assets/`, or anywhere in a folder that isn't a project. Hidden
+/// The scripts: every `.txt` file with at least one heading, in the folders
+/// `dialog_data.json` lists. If it lists none, under a Unity project's
+/// `Assets/`, or anywhere in a folder that isn't a project. Hidden
 /// folders, linked folders and what Unity ignores (a name ending in `~`) are
 /// skipped, and so is a subfolder or a file that can't be read.
 pub fn list(root: &Path) -> io::Result<Vec<String>> {
     let mut found = Vec::new();
     let mut folders = Vec::new();
-    if is_project(root) {
+    let listed = data::script_folders(root);
+    if !listed.is_empty() {
+        // A listed folder may be gone, and a link could lead anywhere.
+        folders = listed;
+        folders.retain(|folder| !root.join(folder).is_symlink());
+    } else if is_project(root) {
         collect(&root.join("Assets"), "Assets/", &mut found, &mut folders)?;
     } else {
         collect(root, "", &mut found, &mut folders)?;
@@ -33,6 +39,8 @@ pub fn list(root: &Path) -> io::Result<Vec<String>> {
         );
     }
     found.sort();
+    // Listed folders can be inside one another.
+    found.dedup();
     Ok(found)
 }
 

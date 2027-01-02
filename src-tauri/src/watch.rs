@@ -1,5 +1,5 @@
 //! Notices when something else, such as Unity, git or another editor, changes
-//! the scripts in the open folder.
+//! the scripts in the open folder, or its `dialog_data.json`.
 
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Sender};
@@ -8,13 +8,13 @@ use std::time::Duration;
 
 use notify::{Event, EventKind, RecommendedWatcher, RecursiveMode, Watcher};
 
-use crate::scripts;
+use crate::{data, scripts};
 
 /// How long the folder has to be still before a change is reported, so that
 /// switching a git branch is reported once.
 const QUIET: Duration = Duration::from_millis(200);
 
-/// Calls `changed` after scripts may have been added, changed, moved or
+/// Calls `changed` after scripts or `dialog_data.json` may have been added, changed, moved or
 /// deleted, until the watcher is dropped. The app's own saves count too.
 pub fn start(
     root: &Path,
@@ -48,7 +48,7 @@ fn report(root: PathBuf, sender: Sender<()>) -> impl Fn(notify::Result<Event>) +
     }
 }
 
-/// Whether an event could be about a script. A moved or deleted folder is
+/// Whether an event could be about a script or `dialog_data.json`. A moved or deleted folder is
 /// reported without the scripts in it, and can't be told from a deleted file.
 fn matters(root: &Path, event: &Event) -> bool {
     if matches!(event.kind, EventKind::Access(_)) {
@@ -57,7 +57,8 @@ fn matters(root: &Path, event: &Event) -> bool {
     event.need_rescan()
         || event.paths.iter().any(|path| {
             let inside = path.strip_prefix(root).unwrap_or(path);
-            !scripts::is_skipped(inside) && (scripts::is_text(path) || !path.is_file())
+            !scripts::is_skipped(inside)
+                && (scripts::is_text(path) || path.ends_with(data::NAME) || !path.is_file())
         })
 }
 
@@ -116,6 +117,14 @@ mod tests {
             more += 1;
         }
         assert!(more < 5, "{more} more reports");
+    }
+
+    #[test]
+    fn reports_the_project_data() {
+        let root = tempfile::tempdir().unwrap();
+        let (_watcher, changes) = watched(root.path());
+        fs::write(root.path().join("dialog_data.json"), "{}").unwrap();
+        changes.recv_timeout(SOON).expect("new project data");
     }
 
     #[test]

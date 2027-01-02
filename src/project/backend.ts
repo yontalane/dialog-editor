@@ -22,6 +22,12 @@ export interface Preferences {
   showMetadata: boolean;
 }
 
+/** The project's `dialog_data.json` as it is on disk. */
+export interface DataFile {
+  path: string;
+  text: string;
+}
+
 export type UnsavedChoice = "save" | "discard" | "cancel";
 export type ConflictChoice = "overwrite" | "reload" | "cancel";
 
@@ -42,6 +48,13 @@ export interface Backend {
    * left alone and the result is false. `null` replaces whatever is there.
    */
   writeScript(script: string, text: string, expected: string | null): Promise<boolean>;
+  /** The project's `dialog_data.json`, or `null` if it has none. */
+  readData(): Promise<DataFile | null>;
+  /**
+   * Saves `dialog_data.json`, unless it holds something other than `expected`
+   * (`null` for no file): then it's left alone and the result is false.
+   */
+  writeData(text: string, expected: string | null): Promise<boolean>;
   askUnsaved(script: string): Promise<UnsavedChoice>;
   /** Asks what to do about a save that would replace someone else's changes. */
   askConflict(script: string): Promise<ConflictChoice>;
@@ -58,6 +71,8 @@ export const tauriBackend: Backend = {
   rereadScript: (script) => invoke("reread_script", { script }),
   listScripts: () => invoke("list_scripts"),
   writeScript: (script, text, expected) => invoke("write_script", { script, text, expected }),
+  readData: () => invoke("read_data"),
+  writeData: (text, expected) => invoke("write_data", { text, expected }),
   stayOpen: () => invoke("stay_open"),
   async askUnsaved(script) {
     const buttons = { yes: "Save", no: "Don’t Save", cancel: "Cancel" };

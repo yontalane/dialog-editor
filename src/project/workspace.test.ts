@@ -14,6 +14,8 @@ let duringWrite: () => void;
 let workspace: Workspace;
 let recents: string[];
 let slowOpen: Promise<void> | undefined;
+let data: string | null;
+let beforeDataWrite: () => void;
 
 const folder = () => ({ name: "town", isProject: false, scripts: Object.keys(files) });
 
@@ -49,6 +51,13 @@ const backend: Backend = {
     duringWrite();
     return true;
   },
+  readData: async () => (data === null ? null : { path: "dialog_data.json", text: data }),
+  writeData: async (text, expected) => {
+    beforeDataWrite();
+    if (data !== expected) return false;
+    data = text;
+    return true;
+  },
   stayOpen: async () => {},
   askUnsaved: async () => {
     asked++;
@@ -73,6 +82,8 @@ beforeEach(async () => {
   duringWrite = () => {};
   recents = ["/gone"];
   slowOpen = undefined;
+  data = null;
+  beforeDataWrite = () => {};
   workspace = new Workspace(backend);
   await workspace.openFolder();
   await workspace.openScript("Ch2.txt");
@@ -366,4 +377,59 @@ test("a save while the disk is being checked makes it check again", async () => 
   await expect.poll(() => workspace.dirty).toBe(false);
   expect(workspace.diskProblem).toBe(null);
   expect(files["Ch2.txt"]).toBe("# Two\r\nMa: Mine\r\n");
+});
+
+const usedIn = async (speaker: string) => {
+  await workspace.indexed();
+  return workspace.indexes().speakers.get(speaker)?.uses.map(({ script }) => script);
+};
+
+test("the indexes cover every script, and the open one as it is in the editor", async () => {
+  expect(await usedIn("Ma")).toEqual(["Ch2.txt"]);
+  type("# Two\nPa: Hi\n");
+  expect(await usedIn("Ma")).toBeUndefined();
+  expect(await usedIn("Pa")).toEqual(["Ch2.txt"]);
+});
+
+test("the indexes follow the disk, and drop unsaved text with its script", async () => {
+  files["Ch10.txt"] = "# Ten\nJo: Hey\n";
+  await workspace.folderChanged();
+  expect(await usedIn("Jo")).toEqual(["Ch10.txt"]);
+  delete files["Ch10.txt"];
+  await workspace.folderChanged();
+  expect(await usedIn("Jo")).toBeUndefined();
+
+  type("# Two\nPa: Hi\n");
+  answer = "discard";
+  await workspace.closeScript();
+  expect(await usedIn("Pa")).toBeUndefined();
+  expect(await usedIn("Ma")).toEqual(["Ch2.txt"]);
+});
+
+test("dialog_data.json is read, and made when first changed", async () => {
+  await workspace.indexed();
+  expect(workspace.data).toBeNull();
+  await workspace.updateData((json) => (json.variables = { met: {} }));
+  expect(data).toBe('{\n  "version": 1,\n  "variables": {\n    "met": {}\n  }\n}\n');
+  expect(workspace.indexes().variables.get("met")?.declared).not.toBeNull();
+});
+
+test("a change made elsewhere while saving dialog_data.json is kept", async () => {
+  data = '{"mine": 1}';
+  beforeDataWrite = () => {
+    beforeDataWrite = () => {};
+    data = '{"theirs": 2}';
+  };
+  await workspace.updateData((json) => (json.added = true));
+  expect(JSON.parse(data!)).toEqual({ theirs: 2, added: true });
+});
+
+test("a broken dialog_data.json is reported and never written over", async () => {
+  data = "{";
+  await workspace.folderChanged();
+  await workspace.indexed();
+  expect(workspace.error).toContain("mistake");
+  await workspace.updateData((json) => (json.added = true));
+  expect(data).toBe("{");
+  expect(await usedIn("Ma")).toEqual(["Ch2.txt"]);
 });
