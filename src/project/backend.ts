@@ -23,6 +23,7 @@ export interface Preferences {
 }
 
 export type UnsavedChoice = "save" | "discard" | "cancel";
+export type ConflictChoice = "overwrite" | "reload" | "cancel";
 
 /** What the interface asks of the desktop side. Tests supply their own. */
 export interface Backend {
@@ -32,8 +33,18 @@ export interface Backend {
   forgetRecent(path: string): Promise<void>;
   preferences(): Promise<Preferences>;
   readScript(script: string): Promise<string>;
-  writeScript(script: string, text: string): Promise<void>;
+  /** The script's text as it is now, or `null` if it was moved or deleted. */
+  rereadScript(script: string): Promise<string | null>;
+  /** The open folder's scripts as they are now. */
+  listScripts(): Promise<string[]>;
+  /**
+   * Saves, unless the file holds something other than `expected`: then it's
+   * left alone and the result is false. `null` replaces whatever is there.
+   */
+  writeScript(script: string, text: string, expected: string | null): Promise<boolean>;
   askUnsaved(script: string): Promise<UnsavedChoice>;
+  /** Asks what to do about a save that would replace someone else's changes. */
+  askConflict(script: string): Promise<ConflictChoice>;
   /** Says the window isn't closing after all, in case the system is waiting on it to quit. */
   stayOpen(): Promise<void>;
 }
@@ -44,7 +55,9 @@ export const tauriBackend: Backend = {
   forgetRecent: (path) => invoke("forget_recent", { path }),
   preferences: () => invoke("preferences"),
   readScript: (script) => invoke("read_script", { script }),
-  writeScript: (script, text) => invoke("write_script", { script, text }),
+  rereadScript: (script) => invoke("reread_script", { script }),
+  listScripts: () => invoke("list_scripts"),
+  writeScript: (script, text, expected) => invoke("write_script", { script, text, expected }),
   stayOpen: () => invoke("stay_open"),
   async askUnsaved(script) {
     const buttons = { yes: "Save", no: "Don’t Save", cancel: "Cancel" };
@@ -55,6 +68,16 @@ export const tauriBackend: Backend = {
     });
     if (answer === buttons.yes || answer === "Yes") return "save";
     if (answer === buttons.no || answer === "No") return "discard";
+    return "cancel";
+  },
+  async askConflict(script) {
+    const buttons = { yes: "Save Anyway", no: "Reload", cancel: "Cancel" };
+    const answer = await message(
+      "Save Anyway replaces the file with your version, after backing it up. Reload replaces your unsaved changes with the file.",
+      { title: `${script} was changed by something else`, kind: "warning", buttons },
+    );
+    if (answer === buttons.yes || answer === "Yes") return "overwrite";
+    if (answer === buttons.no || answer === "No") return "reload";
     return "cancel";
   },
 };

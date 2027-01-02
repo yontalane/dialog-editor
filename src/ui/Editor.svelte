@@ -3,6 +3,7 @@
   import { openSearchPanel } from "@codemirror/search";
   import type { EditorState } from "@codemirror/state";
   import { EditorView } from "@codemirror/view";
+  import { replaceText } from "../editor/replace";
   import { setShowMetadata, showMetadata } from "../editor/metadata";
   import type { Workspace } from "../project/workspace.svelte";
 
@@ -35,7 +36,11 @@
     view.focus();
   });
 
-  // After the effect above, so that a newly opened script gets the setting too.
+  $effect(() => {
+    if (workspace.reloaded && view) view.dispatch(replaceText(view.state, workspace.reloaded));
+  });
+
+  // After the first effect, so that a newly opened script gets the setting too.
   $effect(() => {
     if (!workspace.script || !view || view.state.field(showMetadata) === metadata) return;
     view.dispatch({ effects: setShowMetadata.of(metadata) });

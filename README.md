@@ -20,6 +20,12 @@ named by date and time, in a folder with the script's own full path:
 - **Mac:** `~/Library/Application Support/com.yontalane.dialog-writer/backups/`
 - **Windows:** `%LOCALAPPDATA%\com.yontalane.dialog-writer\backups\`
 
+## Changes made outside the app
+
+If Unity, git or another editor changes the script you have open, the app
+takes in the new version, unless you have unsaved changes. Then it asks which
+version to keep. Saving never replaces a change you haven't been told about.
+
 ## Test builds
 
 Every push is tested and built for both systems. To get a build, open a

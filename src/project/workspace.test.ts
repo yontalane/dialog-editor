@@ -1,11 +1,14 @@
 import { Text } from "@codemirror/state";
 import { beforeEach, expect, test } from "vitest";
-import type { Backend, UnsavedChoice } from "./backend";
+import type { Backend, ConflictChoice, UnsavedChoice } from "./backend";
 import { Workspace } from "./workspace.svelte";
 
 let files: Record<string, string>;
 let answer: UnsavedChoice;
 let asked: number;
+let conflictAnswer: ConflictChoice;
+let conflicts: number;
+let duringReread: () => void;
 let writeFails: boolean;
 let duringWrite: () => void;
 let workspace: Workspace;
@@ -32,15 +35,28 @@ const backend: Backend = {
     if (!(script in files)) throw `Couldn't open ${script}`;
     return files[script];
   },
-  writeScript: async (script, text) => {
+  rereadScript: async (script) => {
+    const contents = files[script] ?? null;
+    await Promise.resolve();
+    duringReread();
+    return contents;
+  },
+  listScripts: async () => Object.keys(files).filter((script) => files[script].includes("#")),
+  writeScript: async (script, text, expected) => {
     if (writeFails) throw `Couldn't save ${script}`;
+    if (expected !== null && script in files && files[script] !== expected) return false;
     files[script] = text;
     duringWrite();
+    return true;
   },
   stayOpen: async () => {},
   askUnsaved: async () => {
     asked++;
     return answer;
+  },
+  askConflict: async () => {
+    conflicts++;
+    return conflictAnswer;
   },
 };
 
@@ -50,6 +66,9 @@ beforeEach(async () => {
   files = { "Ch10.txt": "# Ten\n", "Ch2.txt": "# Two\r\nMa: Hi\r\n" };
   answer = "cancel";
   asked = 0;
+  conflictAnswer = "cancel";
+  conflicts = 0;
+  duringReread = () => {};
   writeFails = false;
   duringWrite = () => {};
   recents = ["/gone"];
@@ -173,4 +192,178 @@ test("the window can close while a folder is still opening", async () => {
   expect(await workspace.canClose()).toBe(true);
   finish();
   await opened;
+});
+
+const MINE = "# Two\nMa: Mine\n";
+const THEIRS = "# Two\r\nMa: Theirs\r\n";
+
+/** Something else changes the open script, and the watcher reports it. */
+async function changeOnDisk(contents: string) {
+  files["Ch2.txt"] = contents;
+  await workspace.folderChanged();
+}
+
+test("the list follows scripts added and removed", async () => {
+  files["Ch1.txt"] = "# One";
+  delete files["Ch10.txt"];
+  await workspace.folderChanged();
+  expect(workspace.folder?.scripts).toEqual(["Ch1.txt", "Ch2.txt"]);
+  expect(workspace.diskProblem).toBe(null);
+});
+
+test("the open script stays listed without a heading", async () => {
+  await changeOnDisk("Ma: Hi\r\n");
+  expect(workspace.folder?.scripts).toEqual(["Ch2.txt", "Ch10.txt"]);
+});
+
+test("a change on disk is taken in when there's nothing unsaved", async () => {
+  const { script } = workspace;
+  await changeOnDisk(THEIRS);
+  expect(workspace.reloaded?.toString()).toBe("# Two\nMa: Theirs\n");
+  expect(workspace.script).toBe(script);
+  expect(workspace.dirty).toBe(false);
+  expect(workspace.diskProblem).toBe(null);
+  type(MINE);
+  await workspace.save();
+  expect(conflicts).toBe(0);
+  expect(files["Ch2.txt"]).toBe("# Two\r\nMa: Mine\r\n");
+});
+
+test("a change of line endings opens the script afresh, and saving keeps the new ones", async () => {
+  const { script } = workspace;
+  await changeOnDisk("# Two\nMa: Hi\n");
+  expect(workspace.script).not.toBe(script);
+  type(MINE);
+  await workspace.save();
+  expect(files["Ch2.txt"]).toBe(MINE);
+});
+
+test("the app's own save isn't taken for someone else's change", async () => {
+  type(MINE);
+  await workspace.save();
+  type("# Two\nMa: More\n");
+  await workspace.folderChanged();
+  expect(workspace.diskProblem).toBe(null);
+  expect(workspace.reloaded).toBe(null);
+  expect(workspace.dirty).toBe(true);
+});
+
+test("a change on disk leaves unsaved changes alone and says so", async () => {
+  type(MINE);
+  await changeOnDisk(THEIRS);
+  expect(workspace.diskProblem).toBe("changed");
+  expect(workspace.reloaded).toBe(null);
+  expect(workspace.dirty).toBe(true);
+  // Changed back again: there's no longer a problem.
+  await changeOnDisk("# Two\r\nMa: Hi\r\n");
+  expect(workspace.diskProblem).toBe(null);
+});
+
+test("reloading takes the file's text", async () => {
+  type(MINE);
+  await changeOnDisk(THEIRS);
+  await workspace.reload();
+  expect(workspace.reloaded?.toString()).toBe("# Two\nMa: Theirs\n");
+  expect(workspace.dirty).toBe(false);
+  expect(workspace.diskProblem).toBe(null);
+});
+
+test("keeping mine lets the next save replace the file without asking", async () => {
+  type(MINE);
+  await changeOnDisk(THEIRS);
+  workspace.keepMine();
+  expect(workspace.diskProblem).toBe(null);
+  expect(workspace.dirty).toBe(true);
+  await workspace.save();
+  expect(conflicts).toBe(0);
+  expect(files["Ch2.txt"]).toBe("# Two\r\nMa: Mine\r\n");
+});
+
+test("a change after keeping mine is a new one", async () => {
+  type(MINE);
+  await changeOnDisk(THEIRS);
+  workspace.keepMine();
+  await changeOnDisk("# Again\r\n");
+  expect(workspace.diskProblem).toBe("changed");
+});
+
+test("the same change made in both places is no conflict", async () => {
+  type("# Two\nMa: Theirs\n");
+  await changeOnDisk(THEIRS);
+  expect(workspace.diskProblem).toBe(null);
+  expect(workspace.dirty).toBe(false);
+});
+
+test.each([
+  ["overwrite", "# Two\r\nMa: Mine\r\n", false],
+  ["reload", THEIRS, false],
+  ["cancel", THEIRS, true],
+] as const)("saving over a change nobody reported, answering %s", async (choice, onDisk, dirty) => {
+  type(MINE);
+  files["Ch2.txt"] = THEIRS;
+  conflictAnswer = choice;
+  await workspace.save();
+  expect(conflicts).toBe(1);
+  expect(files["Ch2.txt"]).toBe(onDisk);
+  expect(workspace.dirty).toBe(dirty);
+  expect(workspace.reloaded !== null).toBe(choice === "reload");
+});
+
+test("cancelling a conflict keeps the window open", async () => {
+  type(MINE);
+  files["Ch2.txt"] = THEIRS;
+  answer = "save";
+  expect(await workspace.canClose()).toBe(false);
+  conflictAnswer = "overwrite";
+  expect(await workspace.canClose()).toBe(true);
+});
+
+test("a deleted script stays open, and saving puts it back", async () => {
+  delete files["Ch2.txt"];
+  await workspace.folderChanged();
+  expect(workspace.diskProblem).toBe("missing");
+  expect(workspace.script?.path).toBe("Ch2.txt");
+  await workspace.save();
+  expect(files["Ch2.txt"]).toBe("# Two\r\nMa: Hi\r\n");
+  expect(workspace.diskProblem).toBe(null);
+});
+
+test("a deleted script can be closed", async () => {
+  delete files["Ch2.txt"];
+  await workspace.folderChanged();
+  await workspace.closeScript();
+  expect(workspace.script).toBe(null);
+  expect(workspace.diskProblem).toBe(null);
+  expect(workspace.folder).not.toBe(null);
+});
+
+test("a change reported during an action is looked at after it", async () => {
+  type(MINE);
+  duringWrite = () => {
+    duringWrite = () => {};
+    files["Ch2.txt"] = THEIRS;
+    workspace.folderChanged();
+  };
+  await workspace.save();
+  await expect.poll(() => workspace.reloaded?.toString()).toBe("# Two\nMa: Theirs\n");
+  expect(workspace.dirty).toBe(false);
+});
+
+test("text typed while the disk is being checked isn't lost", async () => {
+  duringReread = () => type(MINE);
+  await changeOnDisk(THEIRS);
+  expect(workspace.diskProblem).toBe("changed");
+  expect(workspace.reloaded).toBe(null);
+});
+
+test("a save while the disk is being checked makes it check again", async () => {
+  type(MINE);
+  duringReread = () => {
+    duringReread = () => {};
+    workspace.save();
+  };
+  await workspace.folderChanged();
+  await expect.poll(() => workspace.dirty).toBe(false);
+  expect(workspace.diskProblem).toBe(null);
+  expect(files["Ch2.txt"]).toBe("# Two\r\nMa: Mine\r\n");
 });

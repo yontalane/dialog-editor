@@ -45,10 +45,7 @@ fn collect(
     for entry in fs::read_dir(folder)? {
         let entry = entry?;
         let name = entry.file_name();
-        let Some(name) = name
-            .to_str()
-            .filter(|name| !name.starts_with('.') && !name.ends_with('~'))
-        else {
+        let Some(name) = name.to_str().filter(|name| !is_skipped(Path::new(name))) else {
             continue;
         };
         if entry.file_type()?.is_dir() {
@@ -58,6 +55,15 @@ fn collect(
         }
     }
     Ok(())
+}
+
+/// Whether a path relative to the folder is hidden or ignored by Unity, or is
+/// in a folder that is.
+pub fn is_skipped(relative: &Path) -> bool {
+    relative.components().any(|part| {
+        let name = part.as_os_str().to_string_lossy();
+        name.starts_with('.') || name.ends_with('~')
+    })
 }
 
 /// Whether any line starts with `#`, as a node's heading does to Dialog. A
@@ -78,20 +84,48 @@ fn has_heading(file: &Path) -> bool {
 }
 
 pub fn read(root: &Path, script: &str) -> Result<String, String> {
-    let bytes =
-        fs::read(locate(root, script)?).map_err(|e| format!("Couldn't open {script}: {e}"))?;
-    String::from_utf8(bytes).map_err(|_| {
+    read_if_present(root, script)?
+        .ok_or_else(|| format!("Couldn't open {script}: it was moved or deleted."))
+}
+
+/// A script's text, or `None` if there's no such file now.
+pub fn read_if_present(root: &Path, script: &str) -> Result<Option<String>, String> {
+    let bytes = match fs::read(locate(root, script)?) {
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
+        read => read.map_err(|e| format!("Couldn't open {script}: {e}"))?,
+    };
+    String::from_utf8(bytes).map(Some).map_err(|_| {
         format!("Couldn't open {script}: it isn't UTF-8 text. Save it as UTF-8 first.")
     })
 }
 
 /// Saves a script, after backing up what it replaces. Without the backup
 /// nothing is written: a full disk could lose both the old text and the new.
-pub fn write(root: &Path, backups: &Path, script: &str, text: &str) -> Result<(), String> {
+///
+/// `expected` is what the file should still hold. If it holds anything else,
+/// nothing is written and the result is false. `None` replaces whatever is
+/// there. A file that's gone is written again, since that loses nothing.
+pub fn write(
+    root: &Path,
+    backups: &Path,
+    script: &str,
+    text: &str,
+    expected: Option<&str>,
+) -> Result<bool, String> {
     let file = locate(root, script)?;
+    if let Some(expected) = expected {
+        match fs::read(&file) {
+            Ok(bytes) if bytes != expected.as_bytes() => return Ok(false),
+            Err(e) if e.kind() != io::ErrorKind::NotFound => {
+                return Err(format!("Couldn't save {script}: {e}"));
+            }
+            _ => {}
+        }
+    }
     backups::keep(backups, &file)
         .map_err(|e| format!("Couldn't save {script}, because backing it up failed: {e}"))?;
-    fs::write(file, text).map_err(|e| format!("Couldn't save {script}: {e}"))
+    fs::write(file, text).map_err(|e| format!("Couldn't save {script}: {e}"))?;
+    Ok(true)
 }
 
 /// The file on disk, refusing anything but a `.txt` inside the folder.
@@ -106,7 +140,7 @@ fn locate(root: &Path, script: &str) -> Result<PathBuf, String> {
     Ok(root.join(relative))
 }
 
-fn is_text(path: &Path) -> bool {
+pub fn is_text(path: &Path) -> bool {
     path.extension()
         .is_some_and(|extension| extension.eq_ignore_ascii_case("txt"))
 }
@@ -194,7 +228,14 @@ mod tests {
     fn text_survives_a_round_trip_byte_for_byte() {
         let root = folder(&["one/a.txt"]);
         let text = "\u{feff}# Café\r\nMa []: 你好\n\ttail";
-        write(root.path(), &root.path().join("backups"), "one/a.txt", text).unwrap();
+        write(
+            root.path(),
+            &root.path().join("backups"),
+            "one/a.txt",
+            text,
+            None,
+        )
+        .unwrap();
         assert_eq!(
             fs::read(root.path().join("one/a.txt")).unwrap(),
             text.as_bytes()
@@ -208,9 +249,32 @@ mod tests {
         // A file where the backups' folder should be.
         let backups = root.path().join("backups");
         fs::write(&backups, "").unwrap();
-        let error = write(root.path(), &backups, "a.txt", "new").unwrap_err();
+        let error = write(root.path(), &backups, "a.txt", "new", None).unwrap_err();
         assert!(error.contains("backing it up"), "{error}");
         assert_eq!(read(root.path(), "a.txt").unwrap(), "# Start\n");
+    }
+
+    #[test]
+    fn a_script_changed_on_disk_is_not_replaced_unless_told_to() {
+        let root = folder(&["a.txt"]);
+        let backups = tempfile::tempdir().unwrap();
+        let save = |text, expected| write(root.path(), backups.path(), "a.txt", text, expected);
+        assert!(save("mine", Some("# Start\n")).unwrap());
+        fs::write(root.path().join("a.txt"), "theirs").unwrap();
+        assert!(!save("mine too", Some("mine")).unwrap());
+        assert_eq!(read(root.path(), "a.txt").unwrap(), "theirs");
+        assert!(save("mine too", None).unwrap());
+        assert_eq!(read(root.path(), "a.txt").unwrap(), "mine too");
+    }
+
+    #[test]
+    fn a_deleted_script_can_be_saved_again() {
+        let root = folder(&["a.txt"]);
+        fs::remove_file(root.path().join("a.txt")).unwrap();
+        assert_eq!(read_if_present(root.path(), "a.txt").unwrap(), None);
+        assert!(read(root.path(), "a.txt").unwrap_err().contains("deleted"));
+        assert!(write(root.path(), root.path(), "a.txt", "new", Some("old")).unwrap());
+        assert_eq!(read(root.path(), "a.txt").unwrap(), "new");
     }
 
     #[test]
@@ -227,7 +291,10 @@ mod tests {
         let absolute = root.path().join("a.txt");
         for script in ["../a.txt", "../b.md", "c.md", absolute.to_str().unwrap()] {
             assert!(read(&inner, script).is_err(), "{script}");
-            assert!(write(&inner, root.path(), script, "x").is_err(), "{script}");
+            assert!(
+                write(&inner, root.path(), script, "x", None).is_err(),
+                "{script}"
+            );
         }
         assert_eq!(fs::read_to_string(absolute).unwrap(), "# Start\n");
     }
