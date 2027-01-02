@@ -1,6 +1,6 @@
 import { Text } from "@codemirror/state";
 import { beforeEach, expect, test } from "vitest";
-import type { Backend, ConflictChoice, UnsavedChoice } from "./backend";
+import type { Backend, ConflictChoice, PackageFile, UnsavedChoice } from "./backend";
 import { Workspace } from "./workspace.svelte";
 
 let files: Record<string, string>;
@@ -16,6 +16,7 @@ let recents: string[];
 let slowOpen: Promise<void> | undefined;
 let data: string | null;
 let beforeDataWrite: () => void;
+let packageFiles: PackageFile[];
 
 const folder = () => ({ name: "town", isProject: false, scripts: Object.keys(files) });
 
@@ -58,6 +59,7 @@ const backend: Backend = {
     data = text;
     return true;
   },
+  readPackageData: async () => packageFiles,
   stayOpen: async () => {},
   askUnsaved: async () => {
     asked++;
@@ -83,6 +85,7 @@ beforeEach(async () => {
   recents = ["/gone"];
   slowOpen = undefined;
   data = null;
+  packageFiles = [];
   beforeDataWrite = () => {};
   workspace = new Workspace(backend);
   await workspace.openFolder();
@@ -432,4 +435,23 @@ test("a broken dialog_data.json is reported and never written over", async () =>
   await workspace.updateData((json) => (json.added = true));
   expect(data).toBe("{");
   expect(await usedIn("Ma")).toEqual(["Ch2.txt"]);
+});
+
+const packaged = (name: string, json: object) => ({ package: name, path: "dialog_data.json", text: JSON.stringify(json) });
+
+test("packages' entries are read under the project's, and a broken file is reported", async () => {
+  packageFiles = [
+    packaged("com.a", { functions: { Join: { description: "theirs" } } }),
+    { package: "com.b", path: "dialog_data.json", text: "{" },
+  ];
+  await workspace.folderChanged();
+  await workspace.indexed();
+  expect(workspace.indexes().functions.get("Join")?.declared?.package).toBe("com.a");
+  expect(workspace.error).toContain("dialog_data.json in com.b has a mistake");
+
+  await workspace.updateData((json) => (json.functions = { Join: { description: "mine" } }));
+  expect(workspace.indexes().functions.get("Join")?.declared).toMatchObject({ package: null, data: { description: "mine" } });
+
+  await workspace.closeFolder();
+  expect(workspace.packages).toEqual([]);
 });

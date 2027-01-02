@@ -1,13 +1,13 @@
 /**
  * Where each speaker, variable, function, keyword and node is used across the
- * project's scripts, with what `dialog_data.json` says about each. A script is
- * read again only when its text changes.
+ * project's scripts, with what the `dialog_data.json` files say about each. A
+ * script is read again only when its text changes.
  */
 import { isNumber } from "../format/condition";
 import { indexNodes, linksIn, type FindNode } from "../format/links";
 import { parse } from "../format/parse";
 import type { Line, Piece, Script, ScriptNode } from "../format/tree";
-import { characters, entries, type Entry, type ProjectData } from "./projectData";
+import { type Clash, type Declared, layer, type PackageData, type ProjectData } from "./projectData";
 
 /**
  * - `speaker`: a spoken line's speaker
@@ -30,8 +30,8 @@ export interface Use {
 
 export interface Named {
   uses: Use[];
-  /** What `dialog_data.json` says about it, if it's there. */
-  declared: Entry | null;
+  /** What the project's `dialog_data.json`, or else a package's, says about it. */
+  declared: Declared | null;
 }
 
 export interface FunctionNamed extends Named {
@@ -58,6 +58,8 @@ export interface Indexes {
   keywords: Map<string, KeywordNamed>;
   /** By script path. */
   nodes: Map<string, ScriptNodes>;
+  /** Names that two packages both declare. */
+  clashes: Clash[];
 }
 
 const MATH = ["Math", "MathFloat", "MathF", "Mathf", "MathInt", "MathI", "Mathi"];
@@ -217,7 +219,7 @@ export class ProjectIndex {
   }
 
   /** Everything, with the open script's text as given. */
-  build(data: ProjectData | null, open: { path: string; text: string } | null): Indexes {
+  build(data: ProjectData | null, packages: PackageData[], open: { path: string; text: string } | null): Indexes {
     if (!open) this.#open = null;
     else if (this.#open?.path !== open.path || this.#open.index.text !== open.text) {
       this.#open = { path: open.path, index: indexScript(open.text) };
@@ -232,6 +234,7 @@ export class ProjectIndex {
       functions: new Map(),
       keywords: new Map(),
       nodes: new Map(),
+      clashes: [],
     };
     const named = (kind: Kind, name: string): Named => {
       let entry: Named | undefined = indexes[kind].get(name);
@@ -245,11 +248,10 @@ export class ProjectIndex {
       return entry;
     };
 
-    if (data) {
-      for (const entry of characters(data)) named("speakers", entry.name).declared = entry;
-      for (const section of ["variables", "functions", "keywords"] as const) {
-        for (const entry of entries(data, section)) named(section, entry.name).declared = entry;
-      }
+    for (const section of ["characters", "variables", "functions", "keywords"] as const) {
+      const { declared, clashes } = layer(data, packages, section);
+      for (const entry of declared) named(section === "characters" ? "speakers" : section, entry.name).declared = entry;
+      indexes.clashes.push(...clashes);
     }
     for (const path of [...scripts.keys()].sort()) {
       const { found, nodes } = scripts.get(path)!;

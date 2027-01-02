@@ -2,7 +2,7 @@ import { type EditorState, Text } from "@codemirror/state";
 import { createEditorState } from "../editor/setup";
 import type { Backend, Folder, Recent } from "./backend";
 import { type Indexes, ProjectIndex } from "./indexes";
-import { emptyData, type Json, parseData, type ProjectData, serializeData } from "./projectData";
+import { emptyData, type Json, type PackageData, parseData, type ProjectData, serializeData } from "./projectData";
 import { decode, encode, type TextFormat } from "./textFormat";
 
 /** A script as it was when opened. A new object each time one is opened. */
@@ -32,6 +32,8 @@ export class Workspace {
   showMetadata = $state(false);
   /** The project's `dialog_data.json`, or `null` if it has none or it can't be read. */
   data = $state.raw<ProjectData | null>(null);
+  /** The files the project's packages ship, in the manifest's order. */
+  packages = $state.raw<PackageData[]>([]);
   /** Goes up whenever {@link indexes} may give something new. */
   indexRevision = $state(0);
   /** True while a recent folder is being read, which can wait on a system prompt. */
@@ -68,7 +70,7 @@ export class Workspace {
    */
   indexes(): Indexes {
     const open = this.script && { path: this.script.path, text: this.#text!.toString() };
-    return this.#index.build(this.data, open);
+    return this.#index.build(this.data, this.packages, open);
   }
 
   /** Resolves once the indexes have taken in everything asked of them so far. */
@@ -213,6 +215,7 @@ export class Workspace {
     this.folder = folder;
     this.#clearScript();
     this.data = null;
+    this.packages = [];
     this.#index = new ProjectIndex();
     this.indexRevision++;
   }
@@ -227,7 +230,7 @@ export class Workspace {
   }
 
   /**
-   * Reads every script and `dialog_data.json` again. It runs behind whatever
+   * Reads every script and `dialog_data.json` file again. It runs behind whatever
    * else is going on, so a large project doesn't hold anything up.
    */
   #refreshIndex() {
@@ -240,17 +243,30 @@ export class Workspace {
         // One that can't be read is left out. Opening it says why.
         scripts.map((path) => this.#backend.rereadScript(path).catch(() => null)),
       );
+      const problems: string[] = [];
+      const parsed = (name: string, text: string) => {
+        try {
+          return parseData(text);
+        } catch (error) {
+          problems.push(`${name} has a mistake in it, so it's being ignored: ${(error as Error).message}`);
+          return null;
+        }
+      };
       let data: ProjectData | null = null;
-      let problem: string | null = null;
       try {
         const file = await this.#backend.readData();
-        try {
-          if (file) data = parseData(file.text);
-        } catch (error) {
-          problem = `${file!.path} has a mistake in it, so it's being ignored: ${(error as Error).message}`;
-        }
+        if (file) data = parsed(file.path, file.text);
       } catch (error) {
-        problem = String(error);
+        problems.push(String(error));
+      }
+      let packages: PackageData[] = [];
+      try {
+        packages = (await this.#backend.readPackageData()).flatMap((file) => {
+          const data = parsed(`${file.path} in ${file.package}`, file.text);
+          return data ? [{ package: file.package, data }] : [];
+        });
+      } catch (error) {
+        problems.push(String(error));
       }
       if (index !== this.#index) return;
       index.keep(scripts.filter((_, i) => texts[i] !== null));
@@ -259,7 +275,8 @@ export class Workspace {
         if (contents !== null) index.set(path, decode(contents).text);
       });
       this.data = data;
-      if (problem) this.error = problem;
+      this.packages = packages;
+      if (problems.length) this.error = problems.join(" ");
       this.indexRevision++;
     });
   }

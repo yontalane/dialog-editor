@@ -1,5 +1,5 @@
 /**
- * The project's `dialog_data.json`. The JSON is kept as it was read and edited
+ * The project's `dialog_data.json`, and those its packages ship. The JSON is kept as it was read and edited
  * in place, so fields and sections this version doesn't know are saved as they
  * were. Everything in it is optional.
  */
@@ -19,6 +19,29 @@ export interface ProjectData {
 export interface Entry {
   name: string;
   data: Json;
+}
+
+/** One package's file, which is only ever read. */
+export interface PackageData {
+  /** The package's name. */
+  package: string;
+  data: ProjectData;
+}
+
+/** An entry, and where it's from. */
+export interface Declared extends Entry {
+  /** The package that ships it, or `null` for the project's own. */
+  package: string | null;
+}
+
+export type Section = "characters" | "variables" | "functions" | "keywords";
+
+/** A name that more than one package declares. */
+export interface Clash {
+  section: Section;
+  name: string;
+  /** In the manifest's order. The first one's entry is used. */
+  packages: string[];
 }
 
 const VERSION = 1;
@@ -53,6 +76,34 @@ export function entries(data: ProjectData, section: "variables" | "functions" | 
   const object = data.json[section];
   if (!isObject(object)) return [];
   return Object.entries(object).map(([name, value]) => ({ name, data: isObject(value) ? value : {} }));
+}
+
+/**
+ * One section of every file together, an entry per name. The project's entry
+ * replaces a package's, and among packages the first one counts. `packages` is
+ * in the manifest's order.
+ */
+export function layer(
+  project: ProjectData | null,
+  packages: PackageData[],
+  section: Section,
+): { declared: Declared[]; clashes: Clash[] } {
+  const read = (data: ProjectData) => (section === "characters" ? characters(data) : entries(data, section));
+  const declared = new Map<string, Declared>();
+  const named = new Map<string, Set<string>>();
+  for (const { package: from, data } of packages) {
+    for (const entry of read(data)) {
+      if (!declared.has(entry.name)) declared.set(entry.name, { ...entry, package: from });
+      named.set(entry.name, (named.get(entry.name) ?? new Set()).add(from));
+    }
+  }
+  if (project) {
+    for (const entry of read(project)) declared.set(entry.name, { ...entry, package: null });
+  }
+  const clashes = [...named]
+    .filter(([, from]) => from.size > 1)
+    .map(([name, from]) => ({ section, name, packages: [...from] }));
+  return { declared: [...declared.values()], clashes };
 }
 
 function isObject(value: unknown): value is Json {

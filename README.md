@@ -21,6 +21,10 @@ under `Assets/`:
 { "scripts": { "folders": ["Assets/Dialog"] } }
 ```
 
+## Entries from packages
+
+A Unity package whose code answers Dialog calls can ship a `dialog_data.json` of its own, best at the package's root, to describe its functions, variables, keywords and characters. The app reads it from every package the project uses and never writes to it. An entry of the same name in your project's file replaces it.
+
 ## Backups
 
 Before each save, the script as it was on disk is copied to the app's own

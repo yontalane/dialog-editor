@@ -20,11 +20,20 @@ pub struct DataFile {
 /// folder that isn't a project. Of several, the one nearest the top counts,
 /// then the first by path.
 pub fn find(root: &Path) -> Option<String> {
-    let mut level = vec![if scripts::is_project(root) {
-        "Assets/".to_string()
-    } else {
-        String::new()
-    }];
+    nearest(
+        root,
+        if scripts::is_project(root) {
+            "Assets/"
+        } else {
+            ""
+        },
+    )
+}
+
+/// The one nearest the top of the folder `prefix` names (`Assets/`, or nothing
+/// for all of `root`), then the first by path.
+pub fn nearest(root: &Path, prefix: &str) -> Option<String> {
+    let mut level = vec![prefix.to_string()];
     while !level.is_empty() {
         let mut found = Vec::new();
         let mut below = Vec::new();

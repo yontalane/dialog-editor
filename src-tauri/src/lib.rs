@@ -1,6 +1,7 @@
 mod backups;
 mod data;
 mod menu;
+mod packages;
 #[cfg(target_os = "macos")]
 mod quit;
 mod scripts;
@@ -31,7 +32,7 @@ impl OpenFolder {
 
 /// Watches the open folder for as long as it's here.
 #[derive(Default)]
-struct FolderWatcher(Mutex<Option<notify::RecommendedWatcher>>);
+struct FolderWatcher(Mutex<Option<watch::Watch>>);
 
 #[derive(serde::Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -208,6 +209,25 @@ fn write_data(
     data::write(&open.get()?, &local.join("backups"), text, expected)
 }
 
+/// The `dialog_data.json` files the project's packages ship, in the manifest's
+/// order. There's nothing to save them with.
+#[tauri::command(async)]
+fn read_package_data(
+    open: State<'_, OpenFolder>,
+    watcher: State<'_, FolderWatcher>,
+) -> Result<Vec<packages::PackageFile>, String> {
+    let folder = open.get()?;
+    let found = packages::find(&folder);
+    // Watching before reading leaves no gap for a change to be missed in.
+    if let Some(watch) = watcher.0.lock().unwrap().as_mut() {
+        watch.packages(
+            &folder,
+            found.iter().map(|package| package.folder.as_path()),
+        );
+    }
+    Ok(packages::read(&found))
+}
+
 /// The user chose to keep the window open. On a Mac, the system may have been
 /// waiting for it to close so the app could quit.
 #[tauri::command]
@@ -249,6 +269,7 @@ pub fn run() {
             write_script,
             read_data,
             write_data,
+            read_package_data,
             stay_open
         ])
         .run(tauri::generate_context!())

@@ -28,6 +28,15 @@ export interface DataFile {
   text: string;
 }
 
+/** A package's `dialog_data.json`. */
+export interface PackageFile {
+  /** The package's name. */
+  package: string;
+  /** Relative to the package. */
+  path: string;
+  text: string;
+}
+
 export type UnsavedChoice = "save" | "discard" | "cancel";
 export type ConflictChoice = "overwrite" | "reload" | "cancel";
 
@@ -55,6 +64,8 @@ export interface Backend {
    * (`null` for no file): then it's left alone and the result is false.
    */
   writeData(text: string, expected: string | null): Promise<boolean>;
+  /** The files the project's packages ship, in the manifest's order. They're never written. */
+  readPackageData(): Promise<PackageFile[]>;
   askUnsaved(script: string): Promise<UnsavedChoice>;
   /** Asks what to do about a save that would replace someone else's changes. */
   askConflict(script: string): Promise<ConflictChoice>;
@@ -73,6 +84,7 @@ export const tauriBackend: Backend = {
   writeScript: (script, text, expected) => invoke("write_script", { script, text, expected }),
   readData: () => invoke("read_data"),
   writeData: (text, expected) => invoke("write_data", { text, expected }),
+  readPackageData: () => invoke("read_package_data"),
   stayOpen: () => invoke("stay_open"),
   async askUnsaved(script) {
     const buttons = { yes: "Save", no: "Don’t Save", cancel: "Cancel" };

@@ -4,7 +4,7 @@ import { type Indexes, ProjectIndex } from "./indexes";
 import { parseData } from "./projectData";
 
 const index = (text: string, data?: string) =>
-  new ProjectIndex().build(data ? parseData(data) : null, { path: "a.txt", text });
+  new ProjectIndex().build(data ? parseData(data) : null, [], { path: "a.txt", text });
 
 /** Each name with its uses as `role text`, reading the text at each use's position. */
 const uses = (indexes: Indexes, kind: "speakers" | "variables" | "functions" | "keywords", text: string) =>
@@ -61,6 +61,34 @@ test("adds what dialog_data.json declares, used or not", () => {
   expect(indexes.functions.get("Fade")?.uses).toEqual([]);
 });
 
+test("layers the packages' files under the project's, and flags what two of them declare", () => {
+  const from = (name: string, json: object) => ({ package: name, data: parseData(JSON.stringify(json)) });
+  const packages = [
+    from("com.first", {
+      characters: [{ name: "Ma", color: "red" }, { name: "Jo" }],
+      functions: { Join: { description: "first" } },
+      variables: { Leader: {} },
+    }),
+    from("com.second", { characters: [{ name: "Ma" }], functions: { Join: {}, Leave: {} }, keywords: { Leader: {} } }),
+  ];
+  const project = parseData('{"characters": [{"name": "Jo", "color": "blue"}], "functions": {"Join": {}}}');
+  const indexes = new ProjectIndex().build(project, packages, { path: "a.txt", text: "# A\nMa: Hi\n" });
+
+  expect(indexes.speakers.get("Ma")?.declared).toMatchObject({ package: "com.first", data: { color: "red" } });
+  expect(indexes.speakers.get("Ma")?.uses).toHaveLength(1);
+  // The project's entry replaces the package's whole.
+  expect(indexes.speakers.get("Jo")?.declared).toMatchObject({ package: null, data: { color: "blue" } });
+  expect(indexes.functions.get("Join")?.declared).toMatchObject({ package: null, data: {} });
+  expect(indexes.functions.get("Leave")?.declared?.package).toBe("com.second");
+  // The same name in two sections is two things.
+  expect(indexes.variables.get("Leader")?.declared?.package).toBe("com.first");
+  expect(indexes.keywords.get("Leader")?.declared?.package).toBe("com.second");
+  expect(indexes.clashes).toEqual([
+    { section: "characters", name: "Ma", packages: ["com.first", "com.second"] },
+    { section: "functions", name: "Join", packages: ["com.first", "com.second"] },
+  ]);
+});
+
 test("resolves each script's links", () => {
   const { links } = index("==> B\n# A\n=> Gone\n## B\nMa: Hi\n- x => A\n").nodes.get("a.txt")!;
   expect(links.map(({ link, target }) => [link.value, target?.heading.name.value])).toEqual([
@@ -73,7 +101,7 @@ test("resolves each script's links", () => {
 test("every use in the corpus is at its position", () => {
   const project = new ProjectIndex();
   for (const [name, text] of corpus) project.set(name, text);
-  const indexes = project.build(null, null);
+  const indexes = project.build(null, [], null);
   let count = 0;
   for (const kind of ["speakers", "variables", "functions"] as const) {
     for (const [name, { uses }] of indexes[kind]) {
